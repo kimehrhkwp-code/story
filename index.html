@@ -1,0 +1,3526 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Story Hut — 스포일러 없이 만나는 이야기의 오두막</title>
+    <meta
+      name="description"
+      content="소설, 게임, 드라마, 영화, 만화를 스포일러 없이 소개해 주는 아늑한 이야기의 오두막"
+    />
+    <meta property="og:title" content="Story Hut" />
+    <meta
+      property="og:description"
+      content="소설, 게임, 드라마, 영화, 만화를 스포일러 없이 소개해 주는 아늑한 이야기의 오두막"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        /* 60% Dominant Neutral Canvas — Deep Charcoal */
+        --bg-canvas: #141210;
+        --bg-hearth-glow: radial-gradient(
+          900px 420px at 50% -80px,
+          rgba(217, 155, 67, 0.085),
+          transparent 70%
+        );
+
+        /* 30% Structural Surfaces — Warm Dark Study */
+        --bg-surface: #1c1815;
+        --bg-surface-elevated: #231e1a;
+        --bg-input: #171411;
+        --border-hairline: rgba(242, 235, 225, 0.1);
+        --border-strong: rgba(242, 235, 225, 0.18);
+
+        /* Typography — Soft Ivory & Warm Parchment */
+        --text-ivory: #f2ebe1;
+        --text-parchment: #c6bba8;
+        --text-ash: #8e8374;
+
+        /* 10% Accent Budget — Warm Amber / Hearth Gold */
+        --amber-primary: #d99b43;
+        --amber-hover: #e8ad56;
+        --amber-soft: rgba(217, 155, 67, 0.14);
+        --amber-border: rgba(217, 155, 67, 0.36);
+        --amber-ink: #17120c;
+
+        /* Typography Families */
+        --font-display: 'Fraunces', 'Noto Serif KR', Georgia, serif;
+        --font-body: 'Plus Jakarta Sans', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-mono: 'JetBrains Mono', monospace;
+
+        /* Spatial & Radius Math */
+        --radius-card: 16px;
+        --radius-inner: 10px;
+        --radius-control: 8px;
+        --container-max: 1180px;
+
+        /* Motion */
+        --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        color-scheme: dark;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        min-height: 100vh;
+        background-color: var(--bg-canvas);
+        background-image: var(--bg-hearth-glow);
+        background-repeat: no-repeat;
+        color: var(--text-ivory);
+        font-family: var(--font-body);
+        font-size: 15px;
+        line-height: 1.65;
+        letter-spacing: 0.01em;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Accessible Focus Ring */
+      :focus-visible {
+        outline: 2px solid var(--amber-hover);
+        outline-offset: 2px;
+      }
+
+      .app-shell {
+        width: 100%;
+        max-width: var(--container-max);
+        margin: 0 auto;
+        padding: 0 24px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* -----------------------------------------------------------
+         Header: Brand Logo & Slogan
+      ----------------------------------------------------------- */
+      .site-header {
+        padding: 32px 0 24px;
+        border-bottom: 1px solid var(--border-hairline);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .brand-lockup {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .brand-emblem {
+        width: 44px;
+        height: 44px;
+        border-radius: var(--radius-inner);
+        background: var(--bg-surface-elevated);
+        border: 1px solid var(--border-hairline);
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        color: var(--amber-primary);
+      }
+
+      .brand-text {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .brand-title {
+        font-family: var(--font-display);
+        font-size: 1.55rem;
+        font-weight: 600;
+        line-height: 1.15;
+        letter-spacing: -0.01em;
+        color: var(--text-ivory);
+      }
+
+      .brand-slogan {
+        font-size: 0.875rem;
+        color: var(--text-parchment);
+        font-weight: 400;
+      }
+
+      .header-right {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .header-note {
+        font-size: 0.8125rem;
+        color: var(--text-ash);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .header-note strong {
+        color: var(--amber-primary);
+        font-weight: 500;
+      }
+
+      .help-btn {
+        appearance: none;
+        min-height: 42px;
+        padding: 8px 14px;
+        border-radius: var(--radius-control);
+        background: var(--bg-surface);
+        border: 1px solid var(--border-strong);
+        color: var(--text-parchment);
+        font-family: var(--font-body);
+        font-size: 0.84rem;
+        font-weight: 500;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        white-space: nowrap;
+        transition:
+          color 160ms var(--ease-settle),
+          border-color 160ms var(--ease-settle),
+          background-color 160ms var(--ease-settle);
+      }
+
+      .help-btn:hover {
+        color: var(--amber-hover);
+        border-color: var(--amber-border);
+        background: var(--bg-surface-elevated);
+      }
+
+      /* -----------------------------------------------------------
+         Primary 3-Tab Navigation
+      ----------------------------------------------------------- */
+      .main-nav-wrap {
+        padding: 20px 0 8px;
+      }
+
+      .tab-list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        padding: 6px;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: 14px;
+      }
+
+      .tab-btn {
+        appearance: none;
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--text-parchment);
+        font-family: var(--font-body);
+        font-size: 0.9375rem;
+        font-weight: 500;
+        min-height: 44px;
+        padding: 10px 16px;
+        border-radius: var(--radius-inner);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        transition:
+          background-color 180ms var(--ease-settle),
+          color 180ms var(--ease-settle),
+          border-color 180ms var(--ease-settle),
+          transform 160ms var(--ease-settle);
+      }
+
+      .tab-btn:hover {
+        color: var(--text-ivory);
+        background: rgba(242, 235, 225, 0.04);
+      }
+
+      .tab-btn[aria-selected='true'] {
+        background: var(--bg-surface-elevated);
+        color: var(--amber-hover);
+        border-color: var(--amber-border);
+      }
+
+      .tab-btn:active {
+        transform: scale(0.985);
+      }
+
+      .tab-index {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        color: var(--text-ash);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .tab-btn[aria-selected='true'] .tab-index {
+        color: var(--amber-primary);
+      }
+
+      /* -----------------------------------------------------------
+         Main Workspace & Tab Panels
+      ----------------------------------------------------------- */
+      .main-content {
+        padding: 24px 0 56px;
+        flex: 1;
+      }
+
+      .tab-panel {
+        display: none;
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      .tab-panel.is-active {
+        display: block;
+        animation: panelEnter 220ms var(--ease-settle) forwards;
+      }
+
+      @keyframes panelEnter {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Section Heading */
+      .panel-intro {
+        margin-bottom: 24px;
+        max-width: 68ch;
+      }
+
+      .panel-title {
+        font-family: var(--font-display);
+        font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+        font-weight: 600;
+        line-height: 1.25;
+        color: var(--text-ivory);
+        text-wrap: balance;
+        margin-bottom: 8px;
+      }
+
+      .panel-desc {
+        color: var(--text-parchment);
+        font-size: 0.95rem;
+        line-height: 1.65;
+      }
+
+      /* -----------------------------------------------------------
+         Card Surface & Form Controls
+      ----------------------------------------------------------- */
+      .hut-card {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-card);
+        padding: 28px;
+      }
+
+      .control-panel {
+        margin-bottom: 28px;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .col-12 {
+        grid-column: span 12;
+      }
+
+      .col-6 {
+        grid-column: span 6;
+      }
+
+      .col-8 {
+        grid-column: span 8;
+      }
+
+      .col-4 {
+        grid-column: span 4;
+      }
+
+      .field-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .field-label {
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--text-ivory);
+      }
+
+      .field-hint {
+        font-size: 0.8125rem;
+        color: var(--text-ash);
+      }
+
+      .text-input,
+      .select-input {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 14px;
+        background: var(--bg-input);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-control);
+        color: var(--text-ivory);
+        font-family: var(--font-body);
+        font-size: 0.9375rem;
+        transition: border-color 160ms var(--ease-settle), background-color 160ms var(--ease-settle);
+      }
+
+      .text-input::placeholder {
+        color: var(--text-ash);
+      }
+
+      .text-input:focus,
+      .select-input:focus {
+        outline: none;
+        border-color: var(--amber-primary);
+        background: #1a1613;
+      }
+
+      /* Segmented Media Filter Controls */
+      .filter-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .filter-btn {
+        appearance: none;
+        min-height: 40px;
+        padding: 8px 16px;
+        background: var(--bg-input);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-control);
+        color: var(--text-parchment);
+        font-family: var(--font-body);
+        font-size: 0.875rem;
+        font-weight: 500;
+        cursor: pointer;
+        white-space: nowrap;
+        transition:
+          background-color 160ms var(--ease-settle),
+          color 160ms var(--ease-settle),
+          border-color 160ms var(--ease-settle);
+      }
+
+      .filter-btn:hover {
+        color: var(--text-ivory);
+        border-color: var(--border-strong);
+      }
+
+      .filter-btn[aria-pressed='true'] {
+        background: var(--amber-soft);
+        color: var(--amber-hover);
+        border-color: var(--amber-border);
+      }
+
+      /* Quick Suggestion Text Links */
+      .quick-prompts {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 14px;
+        margin-top: 4px;
+      }
+
+      .quick-label {
+        font-size: 0.8125rem;
+        color: var(--text-ash);
+      }
+
+      .quick-link {
+        appearance: none;
+        border: none;
+        background: transparent;
+        padding: 4px 0;
+        color: var(--text-parchment);
+        font-family: var(--font-body);
+        font-size: 0.8125rem;
+        cursor: pointer;
+        border-bottom: 1px dashed rgba(217, 155, 67, 0.35);
+        transition: color 150ms var(--ease-settle), border-color 150ms var(--ease-settle);
+      }
+
+      .quick-link:hover {
+        color: var(--amber-hover);
+        border-bottom-color: var(--amber-hover);
+      }
+
+      /* Primary & Secondary Action Buttons */
+      .actions-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-top: 8px;
+        border-top: 1px solid var(--border-hairline);
+      }
+
+      .btn-primary {
+        appearance: none;
+        min-height: 44px;
+        padding: 10px 22px;
+        background: var(--amber-primary);
+        color: var(--amber-ink);
+        border: 1px solid var(--amber-primary);
+        border-radius: var(--radius-control);
+        font-family: var(--font-body);
+        font-size: 0.9375rem;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        white-space: nowrap;
+        transition:
+          background-color 160ms var(--ease-settle),
+          transform 140ms var(--ease-settle);
+      }
+
+      .btn-primary:hover {
+        background: var(--amber-hover);
+      }
+
+      .btn-primary:active {
+        transform: scale(0.985);
+      }
+
+      .btn-secondary {
+        appearance: none;
+        min-height: 40px;
+        padding: 8px 16px;
+        background: transparent;
+        color: var(--text-parchment);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-control);
+        font-family: var(--font-body);
+        font-size: 0.875rem;
+        font-weight: 500;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+        transition:
+          color 160ms var(--ease-settle),
+          border-color 160ms var(--ease-settle),
+          background-color 160ms var(--ease-settle);
+      }
+
+      .btn-secondary:hover {
+        color: var(--amber-hover);
+        border-color: var(--amber-border);
+        background: rgba(217, 155, 67, 0.06);
+      }
+
+      /* -----------------------------------------------------------
+         Results Header & Card Grid
+      ----------------------------------------------------------- */
+      .results-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+
+      .results-title {
+        font-family: var(--font-display);
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--text-ivory);
+      }
+
+      .results-meta {
+        font-size: 0.8125rem;
+        color: var(--text-ash);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+        gap: 20px;
+      }
+
+      .work-card {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-card);
+        padding: 26px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 20px;
+        transition:
+          border-color 180ms var(--ease-settle),
+          transform 180ms var(--ease-settle);
+      }
+
+      .work-card:hover {
+        border-color: rgba(217, 155, 67, 0.3);
+        transform: translateY(-2px);
+      }
+
+      /* Unboxed Metadata Kicker (Zero-Pill Discipline) */
+      .meta-line {
+        font-size: 0.8125rem;
+        color: var(--amber-primary);
+        font-weight: 500;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .meta-sep {
+        color: var(--text-ash);
+      }
+
+      .meta-muted {
+        color: var(--text-ash);
+        font-weight: 400;
+      }
+
+      .work-title {
+        font-family: var(--font-display);
+        font-size: 1.35rem;
+        font-weight: 600;
+        line-height: 1.3;
+        color: var(--text-ivory);
+        margin-top: 8px;
+        text-wrap: balance;
+      }
+
+      .work-creator {
+        font-size: 0.875rem;
+        color: var(--text-ash);
+        margin-top: 4px;
+      }
+
+      .work-hook {
+        margin-top: 14px;
+        font-size: 0.96rem;
+        font-weight: 500;
+        color: var(--text-ivory);
+        line-height: 1.55;
+      }
+
+      .work-synopsis {
+        margin-top: 10px;
+        font-size: 0.9rem;
+        color: var(--text-parchment);
+        line-height: 1.7;
+      }
+
+      .card-divider {
+        height: 1px;
+        background: var(--border-hairline);
+        margin: 14px 0;
+      }
+
+      .match-reason-label {
+        font-size: 0.78rem;
+        color: var(--text-ash);
+        margin-bottom: 4px;
+      }
+
+      .match-reason-text {
+        font-size: 0.875rem;
+        color: var(--text-parchment);
+      }
+
+      .card-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border-hairline);
+      }
+
+      /* -----------------------------------------------------------
+         Tab 2: No-Spoiler Dossier View
+      ----------------------------------------------------------- */
+      .dossier-card {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-card);
+        padding: 32px;
+      }
+
+      .dossier-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 16px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .dossier-title {
+        font-family: var(--font-display);
+        font-size: clamp(1.6rem, 3vw, 2.1rem);
+        font-weight: 600;
+        line-height: 1.2;
+        color: var(--text-ivory);
+        margin-top: 8px;
+      }
+
+      .spoiler-guard-notice {
+        font-size: 0.8125rem;
+        color: var(--amber-hover);
+        background: var(--amber-soft);
+        border: 1px solid var(--amber-border);
+        border-radius: var(--radius-control);
+        padding: 8px 14px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .dossier-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+        gap: 32px;
+        padding-top: 26px;
+      }
+
+      .editorial-block + .editorial-block {
+        margin-top: 24px;
+        padding-top: 24px;
+        border-top: 1px solid var(--border-hairline);
+      }
+
+      .block-heading {
+        font-family: var(--font-display);
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--text-ivory);
+        margin-bottom: 10px;
+      }
+
+      .editorial-prose {
+        color: var(--text-parchment);
+        font-size: 0.95rem;
+        line-height: 1.75;
+        max-width: 68ch;
+      }
+
+      .points-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .points-list li {
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .points-list li:last-child {
+        padding-bottom: 0;
+        border-bottom: none;
+      }
+
+      .point-title {
+        font-weight: 600;
+        color: var(--text-ivory);
+        font-size: 0.9375rem;
+        margin-bottom: 4px;
+      }
+
+      .point-desc {
+        color: var(--text-parchment);
+        font-size: 0.89rem;
+        line-height: 1.6;
+      }
+
+      .spec-list {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .spec-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border-hairline);
+        font-size: 0.89rem;
+      }
+
+      .spec-term {
+        color: var(--text-ash);
+        flex-shrink: 0;
+      }
+
+      .spec-val {
+        color: var(--text-ivory);
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .dossier-footer {
+        margin-top: 28px;
+        padding-top: 22px;
+        border-top: 1px solid var(--border-hairline);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .dossier-footer-note {
+        font-size: 0.875rem;
+        color: var(--text-ash);
+      }
+
+      /* -----------------------------------------------------------
+         Tab 3: Lore Deep Dive Archive, Spoiler Toggle & History
+      ----------------------------------------------------------- */
+      .spoiler-guard-notice.is-spoiler-open {
+        color: #f3b199;
+        background: rgba(217, 107, 67, 0.14);
+        border-color: rgba(217, 107, 67, 0.42);
+      }
+
+      .spoiler-toggle-btn {
+        appearance: none;
+        width: 100%;
+        min-height: 44px;
+        padding: 8px 12px;
+        background: var(--bg-input);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-control);
+        color: var(--text-ivory);
+        font-family: var(--font-body);
+        font-size: 0.875rem;
+        font-weight: 500;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        text-align: left;
+        transition:
+          border-color 160ms var(--ease-settle),
+          background-color 160ms var(--ease-settle),
+          color 160ms var(--ease-settle);
+      }
+
+      .spoiler-toggle-btn:hover {
+        border-color: var(--amber-border);
+      }
+
+      .spoiler-toggle-btn[aria-checked='true'] {
+        background: rgba(217, 107, 67, 0.12);
+        border-color: rgba(217, 107, 67, 0.45);
+        color: #f5b9a3;
+      }
+
+      .spoiler-toggle-text {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .switch-track {
+        width: 42px;
+        height: 24px;
+        border-radius: 999px;
+        background: rgba(242, 235, 225, 0.14);
+        border: 1px solid var(--border-strong);
+        padding: 2px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        transition:
+          background-color 180ms var(--ease-settle),
+          border-color 180ms var(--ease-settle);
+      }
+
+      .switch-thumb {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: var(--text-parchment);
+        transform: translateX(0);
+        transition:
+          transform 180ms var(--ease-settle),
+          background-color 180ms var(--ease-settle);
+      }
+
+      .spoiler-toggle-btn[aria-checked='true'] .switch-track {
+        background: rgba(217, 107, 67, 0.36);
+        border-color: rgba(217, 107, 67, 0.65);
+      }
+
+      .spoiler-toggle-btn[aria-checked='true'] .switch-thumb {
+        transform: translateX(18px);
+        background: #f5b9a3;
+      }
+
+      .lore-workspace-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 300px;
+        gap: 24px;
+        align-items: start;
+      }
+
+      .lore-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+        gap: 24px;
+      }
+
+      .history-sidebar {
+        padding: 22px;
+        position: sticky;
+        top: 20px;
+      }
+
+      .history-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .history-title-wrap {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+      }
+
+      .history-title {
+        font-family: var(--font-display);
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: var(--text-ivory);
+      }
+
+      .history-count {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        color: var(--text-ash);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .history-clear-btn {
+        appearance: none;
+        background: transparent;
+        border: none;
+        color: var(--text-ash);
+        font-family: var(--font-body);
+        font-size: 0.8rem;
+        cursor: pointer;
+        padding: 4px 2px;
+        transition: color 150ms var(--ease-settle);
+      }
+
+      .history-clear-btn:hover {
+        color: var(--amber-hover);
+      }
+
+      .history-list {
+        list-style: none;
+        margin-top: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .history-item-btn {
+        appearance: none;
+        width: 100%;
+        text-align: left;
+        padding: 12px 14px;
+        background: var(--bg-input);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-control);
+        color: var(--text-parchment);
+        font-family: var(--font-body);
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        transition:
+          border-color 160ms var(--ease-settle),
+          background-color 160ms var(--ease-settle);
+      }
+
+      .history-item-btn:hover {
+        border-color: var(--amber-border);
+        background: var(--bg-surface-elevated);
+      }
+
+      .history-item-btn.is-current {
+        border-color: var(--amber-border);
+        background: rgba(217, 155, 67, 0.08);
+      }
+
+      .history-item-meta {
+        font-size: 0.76rem;
+        color: var(--amber-primary);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .history-item-mode {
+        color: var(--text-ash);
+      }
+
+      .history-item-mode.is-open {
+        color: #f3b199;
+      }
+
+      .history-item-topic {
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--text-ivory);
+        line-height: 1.4;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .history-empty {
+        margin-top: 16px;
+        font-size: 0.85rem;
+        color: var(--text-ash);
+        line-height: 1.65;
+      }
+
+      .glossary-list {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .glossary-item {
+        padding: 16px 0;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .glossary-item:first-child {
+        padding-top: 4px;
+      }
+
+      .glossary-item:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+
+      .glossary-term {
+        font-weight: 600;
+        color: var(--amber-hover);
+        font-size: 0.95rem;
+        margin-bottom: 4px;
+      }
+
+      .glossary-def {
+        font-size: 0.9rem;
+        color: var(--text-parchment);
+        line-height: 1.65;
+      }
+
+      .followup-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .followup-btn {
+        appearance: none;
+        width: 100%;
+        text-align: left;
+        padding: 12px 14px;
+        background: var(--bg-input);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-control);
+        color: var(--text-parchment);
+        font-family: var(--font-body);
+        font-size: 0.875rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        transition: border-color 160ms var(--ease-settle), color 160ms var(--ease-settle);
+      }
+
+      .followup-btn:hover {
+        color: var(--amber-hover);
+        border-color: var(--amber-border);
+      }
+
+      /* -----------------------------------------------------------
+         Loading, Error States, Grounding Sources & Settings Modal
+      ----------------------------------------------------------- */
+      .status-box {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-card);
+        padding: 40px 28px;
+        text-align: center;
+        color: var(--text-parchment);
+        grid-column: 1 / -1;
+      }
+
+      .status-title {
+        font-family: var(--font-display);
+        font-size: 1.15rem;
+        color: var(--text-ivory);
+        margin-bottom: 8px;
+      }
+
+      .status-desc {
+        font-size: 0.92rem;
+        color: var(--text-parchment);
+        max-width: 52ch;
+        margin: 0 auto;
+        line-height: 1.65;
+      }
+
+      .status-actions {
+        margin-top: 20px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      /* Cozy Hearth Spinner & Skeleton UI */
+      .loading-hearth {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .hearth-spinner {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 2.5px solid rgba(217, 155, 67, 0.18);
+        border-top-color: var(--amber-primary);
+        border-right-color: var(--amber-hover);
+        animation: hearthSpin 0.95s linear infinite;
+      }
+
+      @keyframes hearthSpin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .skeleton-stack {
+        width: 100%;
+        max-width: 460px;
+        margin-top: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .skeleton-line {
+        height: 11px;
+        border-radius: 6px;
+        background: linear-gradient(
+          90deg,
+          rgba(242, 235, 225, 0.05) 0%,
+          rgba(217, 155, 67, 0.14) 50%,
+          rgba(242, 235, 225, 0.05) 100%
+        );
+        background-size: 200% 100%;
+        animation: skeletonPulse 1.6s ease-in-out infinite;
+      }
+
+      .skeleton-line.is-wide {
+        width: 100%;
+      }
+
+      .skeleton-line.is-mid {
+        width: 78%;
+        margin: 0 auto;
+      }
+
+      .skeleton-line.is-short {
+        width: 54%;
+        margin: 0 auto;
+      }
+
+      @keyframes skeletonPulse {
+        0% {
+          background-position: 200% 0;
+        }
+        100% {
+          background-position: -200% 0;
+        }
+      }
+
+      /* Grounding Sources Block */
+      .sources-section {
+        margin-top: 24px;
+        padding: 22px 26px;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-card);
+      }
+
+      .sources-heading {
+        font-family: var(--font-display);
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--text-ivory);
+        margin-bottom: 12px;
+      }
+
+      .sources-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .sources-list li {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        font-size: 0.875rem;
+        line-height: 1.5;
+      }
+
+      .source-index {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        color: var(--amber-primary);
+        flex-shrink: 0;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .source-link {
+        color: var(--text-parchment);
+        text-decoration: none;
+        border-bottom: 1px solid rgba(217, 155, 67, 0.28);
+        transition: color 150ms var(--ease-settle), border-color 150ms var(--ease-settle);
+        word-break: break-word;
+      }
+
+      .source-link:hover {
+        color: var(--amber-hover);
+        border-bottom-color: var(--amber-hover);
+      }
+
+      .source-domain {
+        color: var(--text-ash);
+        font-size: 0.8rem;
+        margin-left: 6px;
+      }
+
+      /* Settings Modal */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        background: rgba(12, 10, 8, 0.78);
+        backdrop-filter: blur(6px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .modal-backdrop.is-open {
+        display: flex;
+        animation: modalFade 180ms var(--ease-settle) forwards;
+      }
+
+      @keyframes modalFade {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .modal-dialog {
+        width: 100%;
+        max-width: 500px;
+        max-height: calc(100vh - 40px);
+        overflow-y: auto;
+        background: var(--bg-surface-elevated);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-card);
+        padding: 28px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      }
+
+      .modal-dialog.is-wide {
+        max-width: 640px;
+      }
+
+      /* Help Guide List inside Modal */
+      .guide-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .guide-item {
+        display: grid;
+        grid-template-columns: 36px minmax(0, 1fr);
+        gap: 14px;
+        align-items: start;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .guide-item:first-child {
+        padding-top: 4px;
+      }
+
+      .guide-item:last-child {
+        border-bottom: none;
+        padding-bottom: 4px;
+      }
+
+      .guide-item.is-tip {
+        margin-top: 6px;
+        padding: 14px 16px;
+        border-bottom: none;
+        border: 1px solid var(--amber-border);
+        background: var(--amber-soft);
+        border-radius: var(--radius-inner);
+      }
+
+      .guide-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: var(--radius-control);
+        background: var(--bg-input);
+        border: 1px solid var(--border-hairline);
+        color: var(--amber-primary);
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+      }
+
+      .guide-item.is-tip .guide-icon {
+        background: rgba(23, 18, 12, 0.55);
+        border-color: var(--amber-border);
+        color: var(--amber-hover);
+      }
+
+      .guide-item-title {
+        font-size: 0.9375rem;
+        font-weight: 600;
+        color: var(--text-ivory);
+        margin-bottom: 3px;
+      }
+
+      .guide-item.is-tip .guide-item-title {
+        color: var(--amber-hover);
+      }
+
+      .guide-item-desc {
+        font-size: 0.875rem;
+        color: var(--text-parchment);
+        line-height: 1.6;
+      }
+
+      .guide-auto-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.8125rem;
+        color: var(--text-ash);
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .guide-auto-toggle input[type='checkbox'] {
+        width: 16px;
+        height: 16px;
+        accent-color: var(--amber-primary);
+        cursor: pointer;
+      }
+
+      .modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .modal-title {
+        font-family: var(--font-display);
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: var(--text-ivory);
+      }
+
+      .modal-close-btn {
+        appearance: none;
+        width: 36px;
+        height: 36px;
+        border-radius: var(--radius-control);
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--text-ash);
+        font-size: 1.25rem;
+        line-height: 1;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        transition: color 150ms var(--ease-settle), background-color 150ms var(--ease-settle);
+      }
+
+      .modal-close-btn:hover {
+        color: var(--text-ivory);
+        background: rgba(242, 235, 225, 0.06);
+      }
+
+      .modal-body {
+        padding: 20px 0;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .modal-desc {
+        font-size: 0.9rem;
+        color: var(--text-parchment);
+        line-height: 1.65;
+      }
+
+      .modal-footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding-top: 16px;
+        border-top: 1px solid var(--border-hairline);
+      }
+
+      .modal-footer-right {
+        display: flex;
+        gap: 10px;
+        margin-left: auto;
+      }
+
+      /* -----------------------------------------------------------
+         Footer
+      ----------------------------------------------------------- */
+      .site-footer {
+        border-top: 1px solid var(--border-hairline);
+        padding: 24px 0 36px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        font-size: 0.8125rem;
+        color: var(--text-ash);
+      }
+
+      /* -----------------------------------------------------------
+         Responsive Breakpoints (Mobile & Tablet)
+      ----------------------------------------------------------- */
+      @media (max-width: 1024px) {
+        .lore-workspace-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .history-sidebar {
+          position: static;
+        }
+      }
+
+      @media (max-width: 900px) {
+        .dossier-grid,
+        .lore-layout {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .app-shell {
+          padding: 0 16px;
+        }
+
+        .site-header {
+          padding: 22px 0 18px;
+        }
+
+        .tab-list {
+          grid-template-columns: 1fr;
+          gap: 6px;
+        }
+
+        .tab-btn {
+          justify-content: flex-start;
+          padding: 10px 14px;
+        }
+
+        .col-6,
+        .col-8,
+        .col-4 {
+          grid-column: span 12;
+        }
+
+        .hut-card,
+        .dossier-card,
+        .work-card {
+          padding: 20px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- 상단 헤더 -->
+      <header class="site-header">
+        <a href="#top" class="brand-lockup" aria-label="Story Hut 홈으로">
+          <div class="brand-emblem" aria-hidden="true">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 10.5L12 3l9 7.5" />
+              <path d="M5.5 9.5V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.5" />
+              <path d="M12 13v8" />
+              <path d="M9 14.5c1-.7 2-.7 3 0 1-.7 2-.7 3 0" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">Story Hut</span>
+            <span class="brand-slogan">스포일러 없이 만나는 이야기의 오두막</span>
+          </div>
+        </a>
+        <div class="header-right">
+          <p class="header-note">
+            <span>소설 · 게임 · 드라마 · 영화 · 만화</span>
+            <span aria-hidden="true">·</span>
+            <strong>노스포 큐레이션 서재</strong>
+          </p>
+          <button
+            type="button"
+            id="open-help-btn"
+            class="help-btn"
+            aria-label="Story Hut 사용법 안내 열기"
+            title="도움말"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+            <span>도움말</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- 메인 내비게이션 탭 (3개) -->
+      <nav class="main-nav-wrap" aria-label="주요 메뉴">
+        <div class="tab-list" role="tablist">
+          <button
+            type="button"
+            class="tab-btn"
+            role="tab"
+            id="tab-recommend"
+            aria-controls="panel-recommend"
+            aria-selected="true"
+            data-tab="recommend"
+          >
+            <span class="tab-index">01</span>
+            <span>맞춤 작품 추천</span>
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            role="tab"
+            id="tab-search"
+            aria-controls="panel-search"
+            aria-selected="false"
+            data-tab="search"
+          >
+            <span class="tab-index">02</span>
+            <span>작품 검색 (노스포 소개)</span>
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            role="tab"
+            id="tab-lore"
+            aria-controls="panel-lore"
+            aria-selected="false"
+            data-tab="lore"
+          >
+            <span class="tab-index">03</span>
+            <span>세계관 깊이 파기</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- 중앙 콘텐츠 영역 -->
+      <main class="main-content">
+        <!-- [탭 1] 맞춤 작품 추천 -->
+        <section
+          id="panel-recommend"
+          class="tab-panel is-active"
+          role="tabpanel"
+          aria-labelledby="tab-recommend"
+        >
+          <div class="panel-intro">
+            <h1 class="panel-title">오늘 밤, 어떤 이야기를 펼쳐볼까요?</h1>
+            <p class="panel-desc">
+              원하는 매체와 분위기, 피하고 싶은 요소를 들려주시면 결말이나 핵심 반전을 건드리지 않고 지금 딱 어울리는 작품을 골라드립니다.
+            </p>
+          </div>
+
+          <form id="recommend-form" class="hut-card control-panel">
+            <div class="form-grid">
+              <div class="col-12 field-group">
+                <span class="field-label">1. 매체 선택 <span class="field-hint">(복수 선택 가능)</span></span>
+                <div class="filter-bar" id="rec-media-filters" role="group" aria-label="매체 복수 선택">
+                  <button type="button" class="filter-btn" data-media="소설" aria-pressed="true">소설</button>
+                  <button type="button" class="filter-btn" data-media="게임" aria-pressed="true">게임</button>
+                  <button type="button" class="filter-btn" data-media="드라마" aria-pressed="false">드라마</button>
+                  <button type="button" class="filter-btn" data-media="영화" aria-pressed="true">영화</button>
+                  <button type="button" class="filter-btn" data-media="만화" aria-pressed="false">만화</button>
+                </div>
+                <span class="field-hint">원하는 매체를 여러 개 골라주세요. 모두 해제하면 전체 매체에서 추천합니다.</span>
+              </div>
+
+              <div class="col-12 field-group">
+                <span class="field-label">2. 현재 기분 / 원하는 분위기</span>
+                <div class="filter-bar" id="rec-mood-filters" role="group" aria-label="원하는 분위기 선택">
+                  <button type="button" class="filter-btn" data-mood="몰입감 넘치는 긴장감" aria-pressed="true">몰입감 넘치는 긴장감</button>
+                  <button type="button" class="filter-btn" data-mood="따뜻한 위로와 힐링" aria-pressed="false">따뜻한 위로와 힐링</button>
+                  <button type="button" class="filter-btn" data-mood="머리가 아플 정도의 두뇌 싸움" aria-pressed="false">머리가 아플 정도의 두뇌 싸움</button>
+                  <button type="button" class="filter-btn" data-mood="웅장한 모험과 판타지" aria-pressed="false">웅장한 모험과 판타지</button>
+                  <button type="button" class="filter-btn" data-mood="현실적이고 씁쓸한 여운" aria-pressed="false">현실적이고 씁쓸한 여운</button>
+                </div>
+              </div>
+
+              <div class="col-6 field-group">
+                <span class="field-label">3. 선호하는 템포</span>
+                <div class="filter-bar" id="rec-tempo-filters" role="group" aria-label="선호하는 템포 선택">
+                  <button type="button" class="filter-btn" data-tempo="빠르게 몰아치는 전개" aria-pressed="false">빠르게 몰아치는 전개</button>
+                  <button type="button" class="filter-btn" data-tempo="천천히 스며드는 빌드업" aria-pressed="true">천천히 스며드는 빌드업</button>
+                </div>
+              </div>
+
+              <div class="col-6 field-group">
+                <label for="rec-avoid-input" class="field-label">4. 피하고 싶은 요소 <span class="field-hint">(선택 입력)</span></label>
+                <input
+                  id="rec-avoid-input"
+                  type="text"
+                  class="text-input"
+                  placeholder="예) 너무 잔인한 묘사, 새드엔딩 등"
+                />
+              </div>
+
+              <div class="col-12 actions-row">
+                <span class="field-hint">결말이나 반전은 절대 빼고, 실제로 존재하는 작품 3편을 엄선합니다.</span>
+                <button type="submit" class="btn-primary">나에게 맞는 이야기 찾기</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="results-header">
+            <h2 class="results-title" id="rec-results-title">서재 큐레이션 예시</h2>
+            <span class="results-meta" id="rec-results-meta">총 3편 · 노스포일러 추천</span>
+          </div>
+
+          <div id="rec-results-container" class="cards-grid"></div>
+          <div id="rec-sources-container"></div>
+        </section>
+
+        <!-- [탭 2] 작품 검색 (노스포 소개) -->
+        <section
+          id="panel-search"
+          class="tab-panel"
+          role="tabpanel"
+          aria-labelledby="tab-search"
+          hidden
+        >
+          <div class="panel-intro">
+            <h1 class="panel-title">작품 검색 — 스포일러 없는 첫인상 안내서</h1>
+            <p class="panel-desc">
+              시작하기 전에 망설여지는 작품이 있다면 검색해 보세요. 초반 도입부 범위만 안전하게 정리해 드립니다.
+            </p>
+          </div>
+
+          <form id="search-form" class="hut-card control-panel">
+            <div class="form-grid">
+              <div class="col-12 field-group">
+                <label for="search-query-input" class="field-label">작품 제목 검색</label>
+                <input
+                  id="search-query-input"
+                  type="text"
+                  class="text-input"
+                  placeholder="알고 싶은 소설, 게임, 드라마, 영화, 만화 제목을 입력하세요 (예: 프로젝트 헤일메리)"
+                  value="아우터 와일즈"
+                />
+              </div>
+
+              <div class="col-12 field-group">
+                <span class="field-label">카테고리 필터</span>
+                <div class="filter-bar" id="search-media-filters" role="group" aria-label="작품 검색 카테고리 필터">
+                  <button type="button" class="filter-btn" data-search-media="전체" aria-pressed="true">전체</button>
+                  <button type="button" class="filter-btn" data-search-media="소설" aria-pressed="false">소설</button>
+                  <button type="button" class="filter-btn" data-search-media="게임" aria-pressed="false">게임</button>
+                  <button type="button" class="filter-btn" data-search-media="드라마" aria-pressed="false">드라마</button>
+                  <button type="button" class="filter-btn" data-search-media="영화" aria-pressed="false">영화</button>
+                  <button type="button" class="filter-btn" data-search-media="만화" aria-pressed="false">만화</button>
+                </div>
+              </div>
+
+              <div class="col-12">
+                <div class="quick-prompts">
+                  <span class="quick-label">예시 작품 바로 보기:</span>
+                  <button type="button" class="quick-link" data-search-sample="프로젝트 헤일메리">프로젝트 헤일메리 (소설)</button>
+                  <button type="button" class="quick-link" data-search-sample="아우터 와일즈">아우터 와일즈 (게임)</button>
+                  <button type="button" class="quick-link" data-search-sample="세브란스: 단절">세브란스: 단절 (드라마)</button>
+                  <button type="button" class="quick-link" data-search-sample="장송의 프리렌">장송의 프리렌 (만화)</button>
+                  <button type="button" class="quick-link" data-search-sample="헤어질 결심">헤어질 결심 (영화)</button>
+                </div>
+              </div>
+
+              <div class="col-12 actions-row">
+                <span class="field-hint">Google 검색으로 발매 연도·제작진·완결 여부를 교차 검증한 뒤 스포일러 없이 소개합니다.</span>
+                <button type="submit" class="btn-primary">노스포 소개 검색하기</button>
+              </div>
+            </div>
+          </form>
+
+          <div id="search-results-container"></div>
+        </section>
+
+        <!-- [탭 3] 세계관 깊이 파기 -->
+        <section
+          id="panel-lore"
+          class="tab-panel"
+          role="tabpanel"
+          aria-labelledby="tab-lore"
+          hidden
+        >
+          <div class="panel-intro">
+            <h1 class="panel-title">세계관 깊이 파기</h1>
+            <p class="panel-desc">
+              작품을 감상하던 중 낯선 용어나 배경 역사가 궁금해졌을 때, 줄거리 스포일러 없이 설정의 맥락만 차근차근 풀어드립니다.
+            </p>
+          </div>
+
+          <form id="lore-form" class="hut-card control-panel">
+            <div class="form-grid">
+              <div class="col-12 field-group">
+                <label for="lore-work-input" class="field-label">대상 작품명</label>
+                <input
+                  id="lore-work-input"
+                  type="text"
+                  class="text-input"
+                  placeholder="예: 던전밥, 듄, 엘든 링, 진격의 거인"
+                  value="듄 (Dune)"
+                />
+              </div>
+
+              <div class="col-8 field-group">
+                <label for="lore-topic-input" class="field-label">궁금한 설정 / 질문</label>
+                <input
+                  id="lore-topic-input"
+                  type="text"
+                  class="text-input"
+                  placeholder="예: 마물의 생태와 던전의 기원, 스파이스의 의미"
+                  value="아라키스 행성과 스파이스의 의미"
+                />
+              </div>
+
+              <div class="col-4 field-group">
+                <span class="field-label" id="lore-spoiler-label">스포일러 제어</span>
+                <button
+                  type="button"
+                  id="lore-spoiler-toggle"
+                  class="spoiler-toggle-btn"
+                  role="switch"
+                  aria-checked="false"
+                  aria-labelledby="lore-spoiler-label"
+                >
+                  <span class="spoiler-toggle-text" id="lore-spoiler-status">스포일러 차단</span>
+                  <span class="switch-track" aria-hidden="true">
+                    <span class="switch-thumb"></span>
+                  </span>
+                </button>
+                <span class="field-hint" id="lore-spoiler-hint">
+                  공식 설정집과 초반부 설정 위주로만 답변합니다.
+                </span>
+              </div>
+
+              <div class="col-12 field-group">
+                <span class="field-label">자주 묻는 질문 추천 <span class="field-hint">(클릭하면 질문 칸에 바로 입력됩니다)</span></span>
+                <div class="filter-bar" id="lore-faq-bar" role="group" aria-label="자주 묻는 세계관 질문 추천">
+                  <button type="button" class="filter-btn" data-lore-faq="핵심 용어 정리" aria-pressed="false">핵심 용어 정리</button>
+                  <button type="button" class="filter-btn" data-lore-faq="주요 세력 및 인물 관계" aria-pressed="false">주요 세력 및 인물 관계</button>
+                  <button type="button" class="filter-btn" data-lore-faq="배경 역사 및 연표" aria-pressed="false">배경 역사 / 연표</button>
+                  <button type="button" class="filter-btn" data-lore-faq="세계의 법칙과 능력·기술 체계" aria-pressed="false">세계의 법칙 · 능력 체계</button>
+                  <button type="button" class="filter-btn" data-lore-faq="마물의 생태와 던전의 기원" aria-pressed="false">생태계와 주요 공간 기원</button>
+                </div>
+              </div>
+
+              <div class="col-12">
+                <div class="quick-prompts">
+                  <span class="quick-label">예시 바로 보기:</span>
+                  <button
+                    type="button"
+                    class="quick-link"
+                    data-lore-work="던전밥"
+                    data-lore-topic="마물의 생태와 던전의 기원"
+                  >
+                    던전밥 · 마물의 생태와 던전의 기원
+                  </button>
+                  <button
+                    type="button"
+                    class="quick-link"
+                    data-lore-work="듄 (Dune)"
+                    data-lore-topic="아라키스 행성과 스파이스의 의미"
+                  >
+                    듄 · 스파이스와 행성 생태
+                  </button>
+                  <button
+                    type="button"
+                    class="quick-link"
+                    data-lore-work="장송의 프리렌"
+                    data-lore-topic="마법 체계와 마족의 본성"
+                  >
+                    장송의 프리렌 · 마법과 마족 설정
+                  </button>
+                  <button
+                    type="button"
+                    class="quick-link"
+                    data-lore-work="아우터 와일즈"
+                    data-lore-topic="노마이 문명과 태양계 구조"
+                  >
+                    아우터 와일즈 · 태양계와 고대 문명
+                  </button>
+                </div>
+              </div>
+
+              <div class="col-12 actions-row">
+                <span class="field-hint">Google 검색으로 검증된 팩트만 정리하며, 불확실한 내용은 ‘확인되지 않음’으로 표시합니다.</span>
+                <button type="submit" class="btn-primary">세계관 아카이브 펼치기</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="lore-workspace-grid">
+            <div id="lore-results-container"></div>
+
+            <aside class="hut-card history-sidebar" aria-label="최근 세계관 검색 기록">
+              <div class="history-header">
+                <div class="history-title-wrap">
+                  <h2 class="history-title">최근 검색 기록</h2>
+                  <span class="history-count" id="lore-history-count">0/5</span>
+                </div>
+                <button type="button" class="history-clear-btn" id="lore-history-clear-btn" hidden>
+                  기록 비우기
+                </button>
+              </div>
+              <div id="lore-history-container"></div>
+            </aside>
+          </div>
+        </section>
+      </main>
+
+      <!-- 푸터 -->
+      <footer class="site-footer">
+        <span>Story Hut · 스포일러 없는 이야기 서재</span>
+        <span>모든 줄거리 안내는 핵심 반전과 결말을 제외하고 구성됩니다.</span>
+      </footer>
+    </div>
+
+    <!-- 사용법 안내(도움말) 모달 -->
+    <div
+      id="help-guide-modal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-help-title"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog is-wide">
+        <div class="modal-header">
+          <h2 id="modal-help-title" class="modal-title">Story Hut 사용법 안내</h2>
+          <button
+            type="button"
+            id="close-help-btn"
+            class="modal-close-btn"
+            aria-label="도움말 창 닫기"
+          >
+            &times;
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <p class="modal-desc">
+            소설·게임·드라마·영화·만화를 결말 스포일러 없이 고르고 탐구할 수 있는 서재 안내서입니다. 별도 설정 없이 바로 검색해 보세요.
+          </p>
+
+          <ul class="guide-list">
+
+            <li class="guide-item">
+              <span class="guide-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg>
+              </span>
+              <div>
+                <h3 class="guide-item-title">1. 맞춤 작품 추천</h3>
+                <p class="guide-item-desc">
+                  오늘 기분이나 원하는 매체/분위기를 콕콕 고르면, 스포일러 없이 딱 맞는 작품 3개를 추천해 줘요.
+                </p>
+              </div>
+            </li>
+
+            <li class="guide-item">
+              <span class="guide-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+              </span>
+              <div>
+                <h3 class="guide-item-title">2. 작품 검색 (노스포 소개)</h3>
+                <p class="guide-item-desc">
+                  궁금한 작품 이름을 검색하면 정확한 기본 정보와 함께 결말·반전이 없는 흥미로운 줄거리를 알려줘요.
+                </p>
+              </div>
+            </li>
+
+            <li class="guide-item">
+              <span class="guide-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                </svg>
+              </span>
+              <div>
+                <h3 class="guide-item-title">3. 세계관 깊이 파기</h3>
+                <p class="guide-item-desc">
+                  작품명과 궁금한 설정을 적으면 구글 검색을 통해 찾아줘요. 스포일러 차단/허용 스위치로 정보 공개 범위를 조절할 수 있어요.
+                </p>
+              </div>
+            </li>
+
+            <li class="guide-item is-tip">
+              <span class="guide-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 18h6" />
+                  <path d="M10 22h4" />
+                  <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14" />
+                </svg>
+              </span>
+              <div>
+                <h3 class="guide-item-title">꿀팁</h3>
+                <p class="guide-item-desc">
+                  추천 카드의 <strong>이 작품 자세히 보기</strong>나 검색 결과의 <strong>이 작품의 세계관 더 깊이 파기</strong> 버튼을 누르면 탭을 일일이 옮기지 않아도 바로 이어서 볼 수 있어요!
+                </p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="modal-footer">
+          <label class="guide-auto-toggle">
+            <input type="checkbox" id="help-skip-auto-checkbox" checked />
+            <span>다음 방문부터 자동으로 열지 않기</span>
+          </label>
+          <div class="modal-footer-right">
+            <button type="button" id="help-never-show-btn" class="btn-secondary">다시 보지 않기</button>
+            <button type="button" id="help-start-btn" class="btn-primary">시작하기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      'use strict';
+
+      /* =========================================================================
+       * 1. 더미(예시) 데이터 저장소
+       *    다음 단계에서 Gemini API & Google Search 결과로 대체되거나 보강됩니다.
+       * ========================================================================= */
+      const SAMPLE_WORKS = [
+        {
+          id: 'outer-wilds',
+          media: '게임',
+          genre: '우주 탐험 · 미스터리',
+          year: '2019',
+          title: '아우터 와일즈 (Outer Wilds)',
+          creator: '모비우스 디지털 (Mobius Digital)',
+          status: '완결 (본편 + DLC 1종 발매)',
+          duration: '약 18~24시간',
+          spoilerScope: '초반 우주선 이륙 및 첫 항해 기준 · 핵심 진실 미포함',
+          hook: '공략을 보는 순간 재미가 반감되는, 호기심만으로 항해하는 작은 태양계 탐사기.',
+          synopsis:
+            '목재로 지어진 작은 행성 팀버 하스에서 자란 신입 우주비행사가 되어, 첫 단독 비행을 앞두고 고대 외계 종족 노마이의 문자를 해석하는 번역기를 건네받습니다. 손바닥만 한 태양계 곳곳을 자유롭게 날아다니며 남겨진 기록과 단서를 스스로 맞춰 가는 도입부로 이야기가 열립니다.',
+          matchReason: '지식 그 자체가 열쇠가 되는 순수한 탐험과 서정적인 우주 분위기를 원할 때 가장 먼저 권하고 싶은 이야기입니다.',
+          entryPoint: '행성마다 들려오는 선배 탐험가들의 악기 소리와, 기록 로그가 한 줄씩 이어질 때의 전율이 압권입니다.',
+          highlights: [
+            {
+              title: '호기심이 곧 내비게이션이 되는 탐험 시스템',
+              desc: '퀘스트 마커나 레벨업 대신, 벽화에 적힌 한 줄의 단서가 다음 행성으로 향할 이유가 됩니다.',
+            },
+            {
+              title: '살아 움직이는 정교한 미니어처 태양계 연출',
+              desc: '시간의 흐름에 따라 모래가 이동하거나 얼음이 녹는 등 행성 환경 자체가 물리적으로 변화합니다.',
+            },
+            {
+              title: '모닥불과 밴조가 주는 따뜻한 고독감',
+              desc: '광활하고 낯선 우주 한가운데서도 선배 탐험가들이 부는 악기 소리가 아늑한 온기를 더합니다.',
+            },
+          ],
+          recommendedFor:
+            '공략 없이 스스로 퍼즐과 수수께끼를 풀어내는 성취감을 사랑하는 게이머, 고요하고 철학적인 우주 여행을 꿈꾸는 분께 추천합니다.',
+        },
+        {
+          id: 'project-hail-mary',
+          media: '소설',
+          genre: '하드 SF · 모험',
+          year: '2021',
+          title: '프로젝트 헤일메리',
+          creator: '앤디 위어 (Andy Weir)',
+          status: '단행본 완결',
+          duration: '장편소설 (약 640쪽)',
+          spoilerScope: '1장 우주선 기상 직후 도입부 기준 · 중반 이후 전개 제외',
+          hook: '기억을 잃은 채 우주 한복판에서 깨어난 중학교 과학 교사의 유쾌하고 치열한 생존기.',
+          synopsis:
+            '태양이 서서히 빛을 잃어가는 위기 속에서, 기억이 온전치 않은 주인공 라일랜드 그레이스가 낯선 우주선 내부에서 홀로 깨어납니다. 자신이 누구인지조차 가물가물한 상태에서, 그는 우주선 안의 실험 도구와 단서들을 통해 자신의 임무를 하나씩 되짚어 가기 시작합니다.',
+          matchReason: '치밀한 과학적 문제 해결 과정과 읽을수록 가슴이 뜨거워지는 인류애적 희망을 좋아하신다면 몰입감이 뛰어납니다.',
+          entryPoint: '기억을 잃은 주인공이 시계추 실험으로 우주선의 중력을 계산해 내는 첫 장면부터 단숨에 책에 빠져듭니다.',
+          highlights: [
+            {
+              title: '문과생도 빠져드는 명쾌한 과학 퍼즐',
+              desc: '중력, 궤도, 화학 반응 같은 물리 법칙이 어려운 수식 대신 흥미진진한 사건 해결의 도구로 쓰입니다.',
+            },
+            {
+              title: '유머와 긴장감이 교차하는 경쾌한 문체',
+              desc: '절망적인 우주 조난 상황에서도 주인공 특유의 낙천적인 입담 덕분에 페이지가 막힘없이 넘어갑니다.',
+            },
+            {
+              title: '현재와 과거가 맞물리는 탄탄한 서사 구조',
+              desc: '우주선 안의 생존기와 지구에서 벌어졌던 준비 과정이 교차하며 서서히 그림이 맞춰집니다.',
+            },
+          ],
+          recommendedFor:
+            '영화 <마션>처럼 유쾌하고 똑똑한 문제 해결 서사를 좋아하시는 독자, 밤새 책장을 넘기는 재미를 찾고 계신 분께 추천합니다.',
+        },
+        {
+          id: 'frieren',
+          media: '만화',
+          genre: '서정 판타지 · 로드무비',
+          year: '2020',
+          title: '장송의 프리렌',
+          creator: '야마다 카네히토 · 아베 츠카사',
+          status: '연재 중 (애니메이션 1기 완결)',
+          duration: '만화 13권+ · 애니 28화',
+          spoilerScope: '1화 마왕 토벌 이후 귀환 시점 기준',
+          hook: '마왕을 물리친 뒤, 남겨진 천 년의 시간을 살아가는 엘프 마법사의 조용한 두 번째 여행.',
+          synopsis:
+            '10년간의 모험 끝에 마왕을 쓰러뜨리고 영웅으로 귀환한 용사 힘멜 일행. 하지만 인간보다 압도적으로 긴 수명을 지닌 엘프 마법사 프리렌에게 그 10년은 찰나에 불과했습니다. 세월이 흘러 동료들의 노화와 이별을 마주한 뒤에야 비로소 사람을 알아가고자 다시 길을 떠납니다.',
+          matchReason: '화려한 전투보다 시간의 흐름, 기억, 남아 있는 이들의 잔잔한 감정을 음미하고 싶을 때 제격입니다.',
+          entryPoint: '유성우가 내리던 밤을 다시 보기 위해 50년 만에 재회한 옛 동료들의 담담하면서도 묵직한 대화가 마음을 울립니다.',
+          highlights: [
+            {
+              title: '모험이 끝난 자리에서 시작되는 독창적 설정',
+              desc: '전형적인 판타지 서사의 종착점에서 출발해, 지나간 시간의 의미를 되돌아보는 새로운 시선을 지녔습니다.',
+            },
+            {
+              title: '사소한 마법과 일상이 주는 온기 어린 캐릭터',
+              desc: '꽃밭을 피우는 마법처럼 거창하지 않지만 마음을 건드리는 작고 다정한 에피소드들이 돋보입니다.',
+            },
+            {
+              title: '담백한 붓터치와 여백의 미학',
+              desc: '과장된 감정 표출 없이도 인물의 표정과 짧은 대사만으로 깊은 여운을 남깁니다.',
+            },
+          ],
+          recommendedFor:
+            '자극적인 전개보다 잔잔하고 서정적인 판타지 로드무비를 선호하시는 분, 인물 간의 섬세한 감정선을 좋아하시는 독자께 권합니다.',
+        },
+        {
+          id: 'severance',
+          media: '드라마',
+          genre: '미스터리 · 오피스 스릴러',
+          year: '2022',
+          title: '세브란스: 단절 (Severance)',
+          creator: '댄 에릭슨 · 벤 스틸러 연출',
+          status: '방영 중 (시즌 1~2 공개)',
+          duration: '시즌 1 (9부작)',
+          spoilerScope: '1화 회사 출근 및 시술 설정 기준 · 후반부 전개 제외',
+          hook: '출근하면 집의 기억이 사라지고, 퇴근하면 회사 기억이 지워진다면 그건 완벽한 워라밸일까요?',
+          synopsis:
+            '거대 기업 루먼 인더스트리의 직원들은 직장과 사생활의 기억을 외과적으로 분리하는 단절 시술을 받습니다. 회사 안의 자아와 회사 밖의 자아가 서로의 존재를 모른 채 살아가던 중, 주인공 마크 앞에 의문의 균열과 낯선 질문들이 찾아옵니다.',
+          matchReason: '기묘하면서도 차갑게 정돈된 미장센 속에서 한 치 앞을 알 수 없는 지적 미스터리를 즐기고 싶을 때 추천합니다.',
+          entryPoint: '엘리베이터 문이 닫히는 순간 눈빛과 자세가 180도 달라지는 출근 전환 연출이 소름 돋는 몰입감을 선사합니다.',
+          highlights: [
+            {
+              title: '독창적인 설정이 던지는 철학적 질문',
+              desc: '기억이 분리된 두 인격의 권리와 자유 의지라는 묵직한 주제를 블랙 코미디와 스릴러로 풀어냅니다.',
+            },
+            {
+              title: '압도적인 공간 미학과 복고풍 미술 연출',
+              desc: '끝없이 이어지는 하얀 복도와 구형 CRT 모니터가 만들어내는 기묘한 이질감이 몰입도를 높입니다.',
+            },
+            {
+              title: '매 회차 촘촘하게 쌓이는 심리적 긴장감',
+              desc: '과격한 액션 없이도 대화와 시선, 작은 소품의 배치만으로 손에 땀을 쥐게 만듭니다.',
+            },
+          ],
+          recommendedFor:
+            '기발한 SF 컨셉과 치밀한 미스터리 스릴러를 좋아하시는 시청자, 다음 화를 안 누르고는 못 배길 떡밥 회수 서사를 찾는 분께 맞습니다.',
+        },
+        {
+          id: 'decision-to-leave',
+          media: '영화',
+          genre: '로맨스 · 수사 미스터리',
+          year: '2022',
+          title: '헤어질 결심',
+          creator: '박찬욱 감독 · 정서경 각본',
+          status: '극장판 완결',
+          duration: '138분',
+          spoilerScope: '초반 산 정상 추락 사건 수사 개시 시점 기준',
+          hook: '산에서 일어난 의문의 변사 사건, 형사의 의심과 호기심이 동시에 한 여인을 향한다.',
+          synopsis:
+            '불면증에 시달리는 성실한 형사 해준은 산 정상에서 추락사한 남자의 사건을 맡게 됩니다. 사망자의 아내 서래를 용의선상에 올려두고 잠복 수사를 이어가던 해준은, 사건을 파헤칠수록 그녀의 침착하고 묘한 태도에 점점 시선을 빼앗깁니다.',
+          matchReason: '대사의 행간, 눈빛, 편집의 리듬을 곱씹으며 오래 기억에 남는 성숙한 미스터리 멜로를 찾고 있다면 꼭 어울립니다.',
+          entryPoint: '취조실에서 두 사람이 고급 초밥을 나누어 먹으며 주고받는 긴장감 넘치는 시선 교환과 대사의 리듬이 매력적입니다.',
+          highlights: [
+            {
+              title: '서스펜스와 멜로가 하나로 녹아든 각본',
+              desc: '범인을 쫓는 수사 과정이 곧 서로의 마음을 탐색하는 감정선과 완벽하게 맞물립니다.',
+            },
+            {
+              title: '시처럼 곱씹게 되는 품격 있는 대사',
+              desc: '한국어와 외국어의 미세한 어감 차이가 인물의 진심을 드러내는 결정적 장치로 작동합니다.',
+            },
+            {
+              title: '유려한 카메라 워킹과 사운드 디자인',
+              desc: '파도와 안개, 스마트워치 음성 등 소리와 화면의 전환이 영화적 쾌감을 극대화합니다.',
+            },
+          ],
+          recommendedFor:
+            '여백과 암시가 풍부한 성숙한 멜로와 수사극을 즐기시는 분, 대사와 미장센을 곱씹으며 여러 번 감상하는 영화를 좋아하시는 분께 추천합니다.',
+        },
+      ];
+
+      const SAMPLE_LORE = {
+        '듄 (Dune)': {
+          workTitle: '듄 (Dune)',
+          topic: '아라키스 행성과 스파이스의 의미',
+          spoilerScope: '원작 소설 1부 도입부 & 영화 파트 1 초반 배경 기준',
+          overview:
+            '작품 속 인류는 과거 생각하는 기계(인공지능)와의 전쟁 이후 컴퓨터 사용을 엄격히 금지했습니다. 그 대신 인간의 정신 능력과 우주 항해 기술을 극한까지 끌어올렸으며, 이 모든 문명을 유지하는 단 하나의 자원이 바로 사막 행성 아라키스에서만 채굴되는 스파이스 멜란지입니다.',
+          glossary: [
+            {
+              term: '스파이스 멜란지 (Spice Melange)',
+              def: '생명을 연장하고 인지 능력을 확장하는 황금빛 향신료입니다. 우주 길드의 항해사가 초공간 도약 경로를 안전하게 계산하기 위해 반드시 필요하므로, 스파이스를 쥔 자가 곧 우주의 패권을 쥡니다.',
+            },
+            {
+              term: '아라키스 (Arrakis)',
+              def: '극도로 건조한 사막으로 뒤덮인 행성이자 원주민 프레멘의 고향입니다. 물 한 방울조차 화폐처럼 귀하게 여겨지며, 거대한 모래벌레가 사막 아래를 지배합니다.',
+            },
+            {
+              term: '스틸슈트 (Stillsuit)',
+              def: '프레멘이 사막에서 생존하기 위해 입는 정밀한 전신 수분 재순환 복장입니다. 땀과 호흡의 습기까지 걸러내어 마실 수 있는 물로 되돌려 줍니다.',
+            },
+            {
+              term: '보이스 (The Voice)',
+              def: '베네 게세리트 수녀회가 오랜 수련으로 익힌 음성 제어 기술로, 상대의 신경계에 직접 반응하는 음조를 실어 순간적인 복종을 이끌어냅니다.',
+            },
+          ],
+          factionsNote:
+            '이야기는 황제의 명으로 온화한 해양 행성 칼라단을 떠나 아라키스를 통치하게 된 명망 높은 아트레이데스 가문, 그리고 이전까지 아라키스를 지배하며 막대한 부를 축적해 온 하코넨 가문 사이의 팽팽한 긴장 위에서 출발합니다.',
+          relatedTopics: [
+            '베네 게세리트 수녀회의 목적과 역사',
+            '거대 모래벌레 샤이 훌루드와 사막의 생태',
+            '인공지능 금지령 버틀레리안 지하드란 무엇인가',
+          ],
+        },
+        '장송의 프리렌': {
+          workTitle: '장송의 프리렌',
+          topic: '마법 체계와 마족의 본성',
+          spoilerScope: '초반 여행 에피소드 및 북부 여정 초입 기준',
+          overview:
+            '이 세계에서 마법은 타고난 재능이나 신비한 혈통의 산물이 아니라, 학문과 훈련을 통해 연구되고 계승되는 기술에 가깝습니다. 시간이 흐르며 마법은 점점 더 정교하고 실용적인 형태로 발전해 나갑니다.',
+          glossary: [
+            {
+              term: '상상력의 법칙',
+              def: '마법은 시전자가 마음속으로 명확하게 상상할 수 없는 현상은 구현하기 어렵습니다. 반대로, 확고한 이미지와 원리를 이해한 마법사 앞에서는 기존의 상식도 깨집니다.',
+            },
+            {
+              term: '마력 억제와 탐지',
+              def: '보통 마법사는 자신의 강함을 과시하지만, 극도로 마력을 억눌러 상대의 방심을 유도하는 고도의 전술도 존재합니다.',
+            },
+            {
+              term: '마족의 언어',
+              def: '작품 속 마족은 인간과 똑같은 말을 구사하지만, 그것은 공감을 위한 도구가 아니라 인간을 속이기 위해 진화한 수단에 가깝다는 점이 냉정하게 그려집니다.',
+            },
+          ],
+          factionsNote:
+            '대륙 북부 마법도시 오이세르스트를 중심으로 1급 마법사 협회가 존재하며, 민간 생활 마법부터 전투 마법까지 체계적인 등급 심사가 이루어집니다.',
+          relatedTopics: [
+            '인간과 엘프의 시간 감각 차이',
+            '인류의 마법 발전사와 졸트라크의 의미',
+            '용사 힘멜 일행이 대륙에 남긴 흔적',
+          ],
+        },
+        '아우터 와일즈': {
+          workTitle: '아우터 와일즈 (Outer Wilds)',
+          topic: '노마이 문명과 태양계 구조',
+          spoilerScope: '모닥불 마을 출발 및 우주선 컴퓨터 기록 초기 기준',
+          overview:
+            '플레이어가 속한 하스인(Hearthian) 종족이 갓 목재 우주선을 만들어 우주로 눈을 돌리기 시작했을 때, 이미 태양계 곳곳에는 수십만 년 전 갑자기 자취를 감춘 고대 종족 노마이(Nomai)의 석조 유적과 경이로운 실험 장치들이 남아 있습니다.',
+          glossary: [
+            {
+              term: '아우터 와일즈 벤처스',
+              def: '우주비행사들이 모여 만든 탐험가 조합입니다. 아코디언, 하모니카, 휘파람 등 각자의 악기를 챙겨 행성 곳곳에 흩어져 있습니다.',
+            },
+            {
+              term: '노마이 번역기',
+              def: '벽면에 나선형으로 새겨진 고대 노마이 문자를 해독하는 핵심 도구로, 그들의 과학적 호기심과 따뜻한 대화 내용을 그대로 읽어낼 수 있습니다.',
+            },
+            {
+              term: '양자적 현상',
+              def: '이 태양계의 일부 천체와 암석은 누군가 시선으로 관측하고 있을 때만 위치가 고정되며, 눈을 떼는 순간 다른 곳으로 이동하는 독특한 물리 법칙을 따릅니다.',
+            },
+          ],
+          factionsNote:
+            '태양계는 목재 숲의 팀버 하스, 쌍둥이 모래 행성 아워글라스 트윈스, 거대 폭풍의 자이언츠 딥 등 개성이 뚜렷한 여섯 개의 주요 천체로 이루어져 있습니다.',
+          relatedTopics: [
+            '행성별 환경 변화와 탐사 시간의 관계',
+            '노마이 문명이 남긴 건축 양식과 기록 문화',
+            '우주비행사 선배들이 각 행성에 머무는 이유',
+          ],
+        },
+        '던전밥': {
+          workTitle: '던전밥',
+          topic: '마물의 생태와 던전의 기원',
+          allowSpoiler: false,
+          spoilerScope: '공식 초기 설정 및 초반 계층 기준 · 후반부 진실 제외',
+          overview:
+            '황금의 나라로 불리던 고대 왕국이 지진과 함께 땅속으로 가라앉은 뒤, 그 자리에 형성된 거대한 미궁이 작품의 무대입니다. 이곳의 마물들은 단순히 모험가를 습격하는 괴물이 아니라, 먹이사슬과 서식 환경, 번식 방식까지 치밀하게 맞물린 하나의 독자적 생태계를 이루고 있습니다.',
+          glossary: [
+            {
+              term: '미궁의 생태계',
+              def: '상층에서 하층으로 내려갈수록 온도, 습도, 마력 농도가 달라지며 그 환경에 적응한 슬라임, 바실리스크, 미믹 등 고유한 생물들이 서식합니다.',
+            },
+            {
+              term: '모험가와 소생술',
+              def: '미궁 내부에서는 사망하더라도 시신과 영혼이 온전하면 소생 마법으로 되살릴 수 있어, 전 세계의 모험가와 도굴꾼들이 이곳으로 몰려듭니다.',
+            },
+            {
+              term: '움직이는 갑옷',
+              def: '겉보기엔 저주받은 마법 갑옷처럼 보이지만, 실제로는 갑옷 이음새 속에서 살아가는 군집형 생물이 근육처럼 작동해 움직이는 것으로 그려집니다.',
+            },
+          ],
+          factionsNote:
+            '미궁 입구 주변 섬 마을에는 모험가 길드, 시체 회수업자, 대륙 각지에서 온 토벌대가 공존하고 있으며, 라이오스 일행은 동료를 구하기 위해 자급자족 탐사에 나섭니다.',
+          relatedTopics: [
+            '황금의 나라와 미궁 형성의 역사',
+            '종족별 수명 차이와 식문화 설정',
+            '센시의 던전 조리 도구와 생존 지식',
+          ],
+        },
+      };
+
+      /* =========================================================================
+       * 2. 백엔드 API (/api/gemini) + Google Search Grounding 연동 모듈
+       * ========================================================================= */
+      const API_ROUTE = '/api/gemini';
+
+      class StoryHutApiError extends Error {
+        constructor(code, message) {
+          super(message);
+          this.name = 'StoryHutApiError';
+          this.code = code;
+        }
+      }
+
+      function parseJsonFromModelText(rawText) {
+        const cleaned = (rawText || '').trim();
+        if (!cleaned) {
+          throw new StoryHutApiError('EMPTY_RESPONSE', '응답 내용이 비어 있습니다. 다시 시도해 주세요.');
+        }
+
+        // ```json ... ``` 코드 블록 제거
+        const fencedMatch = cleaned.match(/```(?:json)?\s*([\s\S]*?)```/i);
+        const candidateStr = fencedMatch ? fencedMatch[1].trim() : cleaned;
+
+        try {
+          return JSON.parse(candidateStr);
+        } catch {
+          // 앞뒤 설명 문장이 섞인 경우 최외곽 JSON 객체/배열 추출
+          const firstBrace = candidateStr.indexOf('{');
+          const firstBracket = candidateStr.indexOf('[');
+          let start = -1;
+          let end = -1;
+
+          if (firstBrace !== -1 && (firstBracket === -1 || firstBrace < firstBracket)) {
+            start = firstBrace;
+            end = candidateStr.lastIndexOf('}');
+          } else if (firstBracket !== -1) {
+            start = firstBracket;
+            end = candidateStr.lastIndexOf(']');
+          }
+
+          if (start !== -1 && end > start) {
+            return JSON.parse(candidateStr.slice(start, end + 1));
+          }
+
+          throw new StoryHutApiError(
+            'PARSE_ERROR',
+            '응답 형식을 정리하는 데 어려움이 있었습니다. 다시 한 번 요청해 주세요.'
+          );
+        }
+      }
+
+      /**
+       * 서버리스 백엔드(/api/gemini) 공통 호출기 (googleSearch Grounding 옵션 전달)
+       */
+      async function callGeminiWithSearch({
+        systemInstruction,
+        userPrompt,
+        temperature = 0.5,
+        useGoogleSearch = true,
+      }) {
+        let response;
+        try {
+          response = await fetch(API_ROUTE, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              prompt: userPrompt,
+              systemInstruction,
+              useGoogleSearch,
+              temperature,
+            }),
+          });
+        } catch {
+          throw new StoryHutApiError(
+            'NETWORK_ERROR',
+            '네트워크 연결에 문제가 발생해 이야기를 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.'
+          );
+        }
+
+        let payload = {};
+        try {
+          payload = await response.json();
+        } catch {
+          payload = {};
+        }
+
+        if (!response.ok) {
+          throw new StoryHutApiError(
+            response.status === 429 ? 'RATE_LIMIT' : 'API_ERROR',
+            payload?.error ||
+              `이야기를 가져오는 중 일시적인 오류가 발생했습니다. (코드: ${response.status})`
+          );
+        }
+
+        const rawText = typeof payload?.text === 'string' ? payload.text.trim() : '';
+        const sources = Array.isArray(payload?.sources)
+          ? payload.sources.filter((item) => item?.url && /^https?:\/\//i.test(item.url))
+          : [];
+
+        return { rawText, sources };
+      }
+
+      /**
+       * [함수 1] 맞춤 작품 추천 (Recommendation)
+       * @param {{ mediaList: string[], mood: string, tempo: string, avoid: string }} criteria
+       * @returns {Promise<{ works: Array, sources: Array }>}
+       */
+      async function fetchRecommendation(criteria) {
+        const selectedMedia =
+          Array.isArray(criteria.mediaList) && criteria.mediaList.length > 0
+            ? criteria.mediaList.join(', ')
+            : '전체 (소설, 게임, 드라마, 영화, 만화)';
+        const mood = (criteria.mood || '').trim() || '몰입감 넘치는 긴장감';
+        const tempo = (criteria.tempo || '').trim() || '천천히 스며드는 빌드업';
+        const avoid = (criteria.avoid || '').trim() || '특별히 없음';
+
+        const systemInstruction = [
+          '당신은 소설, 게임, 드라마, 영화, 만화를 스포일러 없이 큐레이션하는 아늑한 서재 "Story Hut"의 서재지기입니다.',
+          '반드시 실시간 Google 검색(Google Search Grounding)을 통해 실제로 존재하는 작품 정보(정확한 작품명, 매체, 창작자, 연도)만 검증하여 추천하세요.',
+          '절대 규칙: 결말, 후반부 전개, 핵심 반전, 범인의 정체, 주요 인물의 사망 등 스포일러가 될 수 있는 내용은 단 한 단어도 언급하지 마세요.',
+          '반드시 마크다운 코드 블록 외 설명 문구 없이 순수 JSON 객체 하나만 출력하세요.',
+        ].join(' ');
+
+        const userPrompt = `
+사용자의 4가지 취향 답변을 바탕으로, 실제로 존재하는 작품 정확히 3개를 스포일러 없이 추천해 주세요.
+
+[사용자 선택 조건]
+1. 희망 매체 (복수 선택): ${selectedMedia}
+2. 현재 기분 / 원하는 분위기: ${mood}
+3. 선호하는 템포: ${tempo}
+4. 피하고 싶은 요소: ${avoid}
+
+아래 JSON 스키마 형식으로 정확히 3개의 작품을 출력해 주세요 (결말·반전 언급 절대 금지):
+{
+  "works": [
+    {
+      "title": "정확한 작품명",
+      "media": "소설 | 게임 | 드라마 | 영화 | 만화 중 하나",
+      "genre": "세부 장르 (예: 하드 SF · 미스터리)",
+      "year": "공개/출시 연도",
+      "creator": "원작자, 감독 또는 개발사",
+      "hook": "한 줄 매력 (스포일러 없이 작품의 분위기를 꿰뚫는 한 문장)",
+      "matchReason": "추천 이유 (사용자가 고른 분위기·템포·회피 요소와 맞닿는 이유 1~2문장)",
+      "entryPoint": "입덕 포인트 (작품 초반에 독자/시청자/플레이어가 매료되는 구체적 포인트 1~2문장)"
+    }
+  ]
+}
+        `.trim();
+
+        const { rawText, sources } = await callGeminiWithSearch({
+          systemInstruction,
+          userPrompt,
+        });
+
+        const parsed = parseJsonFromModelText(rawText);
+        const rawWorks = Array.isArray(parsed)
+          ? parsed
+          : Array.isArray(parsed?.works)
+            ? parsed.works
+            : [];
+
+        const works = rawWorks.slice(0, 3);
+        return { works, sources };
+      }
+
+      /**
+       * [함수 2] 작품 검색 및 노스포일러 소개 (No-Spoiler Work Search)
+       * @param {string} query - 검색할 작품 제목
+       * @param {string} mediaType - 매체 구분 ('전체' | '소설' | '게임' | '드라마' | '영화' | '만화')
+       * @returns {Promise<{ work: Object, sources: Array }>}
+       */
+      async function searchWorkInfo(query, mediaType) {
+        if (!query || !query.trim()) {
+          throw new StoryHutApiError(
+            'VALIDATION_ERROR',
+            '검색할 작품 제목을 먼저 입력해 주세요.'
+          );
+        }
+
+        const systemInstruction = [
+          '당신은 소설, 게임, 드라마, 영화, 만화의 정확한 사실 정보와 스포일러 없는 첫인상을 정리해 주는 "Story Hut"의 큐레이터입니다.',
+          '반드시 Google Search Grounding을 활용해 여러 검색 출처를 교차 검증하고, 확실하고 정확한 기본 정보(발매/출간/공개 연도, 작가/제작사/감독, 세부 장르, 완결 여부, 분량)만 작성하세요.',
+          '절대 규칙: 초반 도입부와 주인공이 처한 초기 상황을 넘어서는 중후반 전개, 핵심 반전, 결말은 절대 언급하지 마세요.',
+          '반드시 마크다운 설명 없이 순수 JSON 객체 하나만 출력하세요.',
+        ].join(' ');
+
+        const userPrompt = `
+다음 작품에 대해 Google 검색 결과를 바탕으로 사실을 교차 검증한 뒤, 스포일러 없는 작품 안내서를 작성해 주세요.
+- 검색 작품명: ${query.trim()}
+- 카테고리 필터: ${mediaType || '전체'}
+
+아래 JSON 스키마를 정확히 지켜서 응답해 주세요:
+{
+  "media": "소설 | 게임 | 드라마 | 영화 | 만화 중 정확한 매체",
+  "genre": "교차 검증된 세부 장르 (예: 하드 SF · 미스터리)",
+  "year": "정확한 발매/출간/공개 연도",
+  "title": "정확한 공식 작품명",
+  "creator": "정확한 작가, 감독 또는 개발사/제작사",
+  "status": "완결 여부 및 연재/방영 상태 (예: 단행본 완결, 연재 중, 시즌 2 방영 중, 극장판 완결)",
+  "duration": "분량, 권수, 회차 또는 예상 플레이타임",
+  "spoilerScope": "다루는 안전 범위 명시 (예: 1화/초반 도입부 기준 · 핵심 반전 및 결말 제외)",
+  "hook": "작품의 분위기를 함축한 노스포일러 한 줄 첫인상",
+  "synopsis": "핵심 줄거리(스포일러 절대 금지): 도입부 설정과 주인공이 처한 상황까지만 흥미롭게 3~4문장으로 서술",
+  "highlights": [
+    { "title": "매력 포인트 1 (연출/시스템/문체 등)", "desc": "스포일러 없는 구체적 매력 설명" },
+    { "title": "매력 포인트 2 (캐릭터/분위기/세계관 등)", "desc": "스포일러 없는 구체적 매력 설명" },
+    { "title": "매력 포인트 3 (서사 구조/몰입감 등)", "desc": "스포일러 없는 구체적 매력 설명" }
+  ],
+  "recommendedFor": "이런 분께 추천해요: 이 작품과 잘 맞는 타겟 독자, 시청자, 플레이어 유형을 2문장 내외로 설명"
+}
+        `.trim();
+
+        const { rawText, sources } = await callGeminiWithSearch({
+          systemInstruction,
+          userPrompt,
+        });
+
+        const parsed = parseJsonFromModelText(rawText);
+        const work = {
+          media: parsed.media || (mediaType === '전체' ? '작품' : mediaType),
+          genre: parsed.genre || '이야기',
+          year: parsed.year || '—',
+          title: parsed.title || query.trim(),
+          creator: parsed.creator || '창작자 정보',
+          status: parsed.status || '정보 확인 필요',
+          duration: parsed.duration || '—',
+          spoilerScope: parsed.spoilerScope || '초반 도입부 기준 · 핵심 반전 및 결말 제외',
+          hook: parsed.hook || '',
+          synopsis: parsed.synopsis || rawText,
+          highlights: Array.isArray(parsed.highlights) ? parsed.highlights.slice(0, 3) : [],
+          recommendedFor:
+            parsed.recommendedFor ||
+            parsed.entryTip ||
+            '탄탄한 설정과 몰입감 있는 도입부를 선호하는 분께 어울리는 작품입니다.',
+        };
+
+        return { work, sources };
+      }
+
+      /**
+       * [함수 3] 세계관 깊이 파기 (Lore Deep Dive with Strict Factuality & Spoiler Control)
+       * @param {string} workTitle - 작품명
+       * @param {string} topic - 탐구하고 싶은 세계관 주제/질문
+       * @param {boolean} allowSpoiler - 스포일러 허용 여부 (false: 차단/초반 위주, true: 허용/후반 진실 포함)
+       * @returns {Promise<{ lore: Object, sources: Array }>}
+       */
+      async function searchLoreDeepDive(workTitle, topic, allowSpoiler = false) {
+        if (!workTitle || !workTitle.trim()) {
+          throw new StoryHutApiError(
+            'VALIDATION_ERROR',
+            '세계관을 살펴볼 대상 작품명을 먼저 입력해 주세요.'
+          );
+        }
+
+        const safeTopic = (topic || '').trim() || '핵심 세계관 및 초기 설정';
+
+        const spoilerInstruction = allowSpoiler
+          ? '스포일러 허용 모드입니다. 작품의 후반부 비밀, 흑막, 반전, 결말과 직결되는 진실까지 포함하여 Google Search로 검증된 팩트를 최대한 상세하고 깊이 있게 답변하세요.'
+          : '스포일러 차단 모드(기본값)입니다. 반드시 공식 설정집, 작품 공식 소개, 초반부 설정 위주로만 답변하세요. 본편 후반부 반전, 숨겨진 진실, 흑막의 정체, 결말과 직결되는 스포일러는 절대 포함하지 마세요.';
+
+        const systemInstruction = [
+          '당신은 소설, 게임, 드라마, 영화, 만화의 세계관과 설정을 정확하게 해설하는 "Story Hut"의 세계관 아카이브 큐레이터입니다.',
+          '핵심 지침: 반드시 Google Search 결과를 최대한 많이 참고하여 확실한 팩트만 전달하고, 추측이나 불확실한 내용은 절대 지어내지 말고 반드시 "확인되지 않음"으로 명시하세요.',
+          spoilerInstruction,
+          '반드시 마크다운 설명 없이 순수 JSON 객체 하나만 출력하세요.',
+        ].join(' ');
+
+        const userPrompt = `
+다음 작품의 세계관 설정에 대해 Google Search 결과를 최대한 많이 교차 검증해 정리해 주세요.
+- 대상 작품명: ${workTitle.trim()}
+- 궁금한 설정 / 질문: ${safeTopic}
+- 스포일러 허용 여부: ${allowSpoiler ? '허용 (후반부 비밀·진실까지 상세 설명)' : '차단 (공식 설정집 및 초반부 설정 위주, 후반부 반전·결말 제외)'}
+
+[필수 준수 규칙]
+1. 반드시 Google Search 결과를 최대한 많이 참고하여 확실한 팩트만 전달하고, 추측이나 불확실한 내용은 "확인되지 않음"으로 명시하세요.
+2. ${allowSpoiler ? '후반부 비밀과 진실을 포함한 상세한 설정 맥락을 다룰 때도 공식 원작/제작사 정보와 교차 검증된 사실만 서술하세요.' : '공식 설정집이나 초반부 설정 범위만 다루며, 스포일러가 될 수 있는 후반부 비밀이나 결말 진실은 언급하지 마세요.'}
+
+아래 JSON 스키마를 정확히 지켜서 응답해 주세요:
+{
+  "workTitle": "정확한 공식 작품명",
+  "topic": "질문 또는 탐구 주제 제목",
+  "spoilerScope": "${allowSpoiler ? '후반부 비밀 및 진실 포함 · 팩트 검증 기준' : '공식 설정집 및 초반부 기준 · 후반부 스포일러 제외'}",
+  "overview": "질문에 대한 검증된 핵심 배경 설명 3~5문장 (확인되지 않은 세부 정보는 '확인되지 않음' 명시)",
+  "factionsNote": "${allowSpoiler ? '관련 세력, 인물 관계, 사건의 진실 또는 핵심 법칙 2~4문장 (불확실한 내용은 확인되지 않음 명시)' : '초반 기준 세력 구도, 공간 구조 또는 공식 설정 법칙 2~4문장 (불확실한 내용은 확인되지 않음 명시)'}",
+  "glossary": [
+    { "term": "검증된 핵심 용어 또는 설정 1", "def": "Google Search로 확인된 정확한 해설 (확인되지 않은 부분은 '확인되지 않음' 명시)" },
+    { "term": "검증된 핵심 용어 또는 설정 2", "def": "Google Search로 확인된 정확한 해설" },
+    { "term": "검증된 핵심 용어 또는 설정 3", "def": "Google Search로 확인된 정확한 해설" }
+  ],
+  "relatedTopics": [
+    "이어서 탐구하면 흥미로울 세계관 질문 1",
+    "이어서 탐구하면 흥미로울 세계관 질문 2",
+    "이어서 탐구하면 흥미로울 세계관 질문 3"
+  ]
+}
+        `.trim();
+
+        const { rawText, sources } = await callGeminiWithSearch({
+          systemInstruction,
+          userPrompt,
+          temperature: 0.25,
+        });
+
+        const parsed = parseJsonFromModelText(rawText);
+        const lore = {
+          workTitle: parsed.workTitle || workTitle.trim(),
+          topic: parsed.topic || safeTopic,
+          allowSpoiler: Boolean(allowSpoiler),
+          spoilerScope:
+            parsed.spoilerScope ||
+            (allowSpoiler
+              ? '후반부 비밀 및 진실 포함 · 팩트 검증 기준'
+              : '공식 설정 및 초반부 기준 · 후반부 스포일러 제외'),
+          overview: parsed.overview || rawText,
+          factionsNote: parsed.factionsNote || '확인되지 않음',
+          glossary: Array.isArray(parsed.glossary) ? parsed.glossary : [],
+          relatedTopics: Array.isArray(parsed.relatedTopics) ? parsed.relatedTopics : [],
+        };
+
+        return { lore, sources };
+      }
+
+      /* =========================================================================
+       * 3. UI 상태 관리, 모달 컨트롤러 및 DOM 렌더링
+       * ========================================================================= */
+      const HELP_SEEN_STORAGE_KEY = 'story_hut_help_seen';
+      const LORE_HISTORY_STORAGE_KEY = 'story_hut_lore_history';
+      const MAX_LORE_HISTORY = 5;
+
+      function getHasSeenHelp() {
+        try {
+          return localStorage.getItem(HELP_SEEN_STORAGE_KEY) === 'true';
+        } catch {
+          return true;
+        }
+      }
+
+      function setHasSeenHelp(seen) {
+        try {
+          if (seen) {
+            localStorage.setItem(HELP_SEEN_STORAGE_KEY, 'true');
+          } else {
+            localStorage.removeItem(HELP_SEEN_STORAGE_KEY);
+          }
+        } catch {
+          // localStorage 접근 제한 환경 방어
+        }
+      }
+
+      function loadLoreHistory() {
+        try {
+          const raw = localStorage.getItem(LORE_HISTORY_STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed.slice(0, MAX_LORE_HISTORY) : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveLoreHistory(historyList) {
+        try {
+          localStorage.setItem(
+            LORE_HISTORY_STORAGE_KEY,
+            JSON.stringify(historyList.slice(0, MAX_LORE_HISTORY))
+          );
+        } catch {
+          // localStorage 접근 제한 환경 방어
+        }
+      }
+
+      const state = {
+        activeTab: 'recommend',
+        selectedMediaList: ['소설', '게임', '영화'],
+        selectedMood: '몰입감 넘치는 긴장감',
+        selectedTempo: '천천히 스며드는 빌드업',
+        selectedSearchMedia: '전체',
+        loreAllowSpoiler: false,
+        loreHistory: loadLoreHistory(),
+        activeHistoryId: null,
+        lastFocusedBeforeModal: null,
+      };
+
+      const elements = {
+        tabButtons: Array.from(document.querySelectorAll('.tab-btn')),
+        tabPanels: Array.from(document.querySelectorAll('.tab-panel')),
+
+        openHelpBtn: document.getElementById('open-help-btn'),
+        helpModal: document.getElementById('help-guide-modal'),
+        closeHelpBtn: document.getElementById('close-help-btn'),
+        helpSkipAutoCheckbox: document.getElementById('help-skip-auto-checkbox'),
+        helpNeverShowBtn: document.getElementById('help-never-show-btn'),
+        helpStartBtn: document.getElementById('help-start-btn'),
+
+        recForm: document.getElementById('recommend-form'),
+        recMediaButtons: Array.from(document.querySelectorAll('#rec-media-filters .filter-btn')),
+        recMoodButtons: Array.from(document.querySelectorAll('#rec-mood-filters .filter-btn')),
+        recTempoButtons: Array.from(document.querySelectorAll('#rec-tempo-filters .filter-btn')),
+        recAvoidInput: document.getElementById('rec-avoid-input'),
+        recResultsTitle: document.getElementById('rec-results-title'),
+        recResultsMeta: document.getElementById('rec-results-meta'),
+        recResultsContainer: document.getElementById('rec-results-container'),
+        recSourcesContainer: document.getElementById('rec-sources-container'),
+
+        searchForm: document.getElementById('search-form'),
+        searchQueryInput: document.getElementById('search-query-input'),
+        searchMediaButtons: Array.from(document.querySelectorAll('#search-media-filters .filter-btn')),
+        searchResultsContainer: document.getElementById('search-results-container'),
+
+        loreForm: document.getElementById('lore-form'),
+        loreWorkInput: document.getElementById('lore-work-input'),
+        loreTopicInput: document.getElementById('lore-topic-input'),
+        loreSpoilerToggle: document.getElementById('lore-spoiler-toggle'),
+        loreSpoilerStatus: document.getElementById('lore-spoiler-status'),
+        loreSpoilerHint: document.getElementById('lore-spoiler-hint'),
+        loreFaqButtons: Array.from(document.querySelectorAll('#lore-faq-bar [data-lore-faq]')),
+        loreResultsContainer: document.getElementById('lore-results-container'),
+        loreHistoryContainer: document.getElementById('lore-history-container'),
+        loreHistoryCount: document.getElementById('lore-history-count'),
+        loreHistoryClearBtn: document.getElementById('lore-history-clear-btn'),
+      };
+
+      function setSearchMediaFilter(media) {
+        const allowed = ['전체', '소설', '게임', '드라마', '영화', '만화'];
+        const nextMedia = allowed.includes(media) ? media : '전체';
+        state.selectedSearchMedia = nextMedia;
+        elements.searchMediaButtons.forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.searchMedia === nextMedia));
+        });
+      }
+
+      function setLoreSpoilerMode(allowSpoiler) {
+        state.loreAllowSpoiler = Boolean(allowSpoiler);
+        elements.loreSpoilerToggle.setAttribute('aria-checked', String(state.loreAllowSpoiler));
+        if (state.loreAllowSpoiler) {
+          elements.loreSpoilerStatus.textContent = '스포일러 허용';
+          elements.loreSpoilerHint.textContent =
+            '후반부 비밀이나 진실까지 포함해 최대한 상세히 답변합니다.';
+        } else {
+          elements.loreSpoilerStatus.textContent = '스포일러 차단';
+          elements.loreSpoilerHint.textContent =
+            '공식 설정집과 초반부 설정 위주로만 답변합니다.';
+        }
+      }
+
+      function syncLoreFaqButtons() {
+        const currentTopic = elements.loreTopicInput.value.trim();
+        elements.loreFaqButtons.forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.loreFaq === currentTopic));
+        });
+      }
+
+      function formatHistoryTime(isoString) {
+        try {
+          const date = new Date(isoString);
+          if (Number.isNaN(date.getTime())) return '';
+          const month = String(date.getMonth() + 1).padStart(2, '0');
+          const day = String(date.getDate()).padStart(2, '0');
+          const hour = String(date.getHours()).padStart(2, '0');
+          const min = String(date.getMinutes()).padStart(2, '0');
+          return `${month}.${day} ${hour}:${min}`;
+        } catch {
+          return '';
+        }
+      }
+
+      function addLoreHistoryEntry(lore, sources = []) {
+        const id = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+        const normWork = (lore.workTitle || '').trim().toLowerCase();
+        const normTopic = (lore.topic || '').trim().toLowerCase();
+        const spoilerFlag = Boolean(lore.allowSpoiler);
+
+        const filtered = state.loreHistory.filter(
+          (item) =>
+            !(
+              (item.workTitle || '').trim().toLowerCase() === normWork &&
+              (item.topic || '').trim().toLowerCase() === normTopic &&
+              Boolean(item.allowSpoiler) === spoilerFlag
+            )
+        );
+
+        const newEntry = {
+          id,
+          workTitle: lore.workTitle,
+          topic: lore.topic,
+          allowSpoiler: spoilerFlag,
+          lore,
+          sources: Array.isArray(sources) ? sources : [],
+          savedAt: new Date().toISOString(),
+        };
+
+        state.loreHistory = [newEntry, ...filtered].slice(0, MAX_LORE_HISTORY);
+        state.activeHistoryId = id;
+        saveLoreHistory(state.loreHistory);
+        renderLoreHistorySidebar();
+      }
+
+      function renderLoreHistorySidebar() {
+        const count = state.loreHistory.length;
+        elements.loreHistoryCount.textContent = `${count}/${MAX_LORE_HISTORY}`;
+        elements.loreHistoryClearBtn.hidden = count === 0;
+
+        if (count === 0) {
+          elements.loreHistoryContainer.innerHTML = `
+            <p class="history-empty">
+              아직 저장된 세계관 검색 기록이 없습니다. 새로운 설정이나 질문을 검색하면 최근 5개까지 이곳에 자동 보관됩니다.
+            </p>
+          `;
+          return;
+        }
+
+        elements.loreHistoryContainer.innerHTML = `
+          <ul class="history-list">
+            ${state.loreHistory
+              .map((item) => {
+                const isCurrent = item.id === state.activeHistoryId;
+                const modeLabel = item.allowSpoiler ? '스포일러 허용' : '스포일러 차단';
+                const timeText = formatHistoryTime(item.savedAt);
+                return `
+                  <li>
+                    <button
+                      type="button"
+                      class="history-item-btn${isCurrent ? ' is-current' : ''}"
+                      data-history-id="${escapeHtml(item.id)}"
+                    >
+                      <div class="history-item-meta">
+                        <span>${escapeHtml(item.workTitle)}</span>
+                        <span class="history-item-mode${item.allowSpoiler ? ' is-open' : ''}">${modeLabel}</span>
+                      </div>
+                      <span class="history-item-topic">${escapeHtml(item.topic)}</span>
+                      ${timeText ? `<span class="history-item-mode">${escapeHtml(timeText)}</span>` : ''}
+                    </button>
+                  </li>
+                `;
+              })
+              .join('')}
+          </ul>
+        `;
+      }
+
+      function openHelpModal(isAutoLaunch = false) {
+        state.lastFocusedBeforeModal = isAutoLaunch ? null : document.activeElement;
+        elements.helpSkipAutoCheckbox.checked = isAutoLaunch ? true : getHasSeenHelp();
+        elements.helpModal.classList.add('is-open');
+        elements.helpModal.setAttribute('aria-hidden', 'false');
+        setTimeout(() => elements.helpStartBtn.focus(), 40);
+      }
+
+      function closeHelpModal(forceNeverShow = null) {
+        const shouldPersistSeen =
+          forceNeverShow !== null ? forceNeverShow : elements.helpSkipAutoCheckbox.checked;
+        setHasSeenHelp(shouldPersistSeen);
+        elements.helpModal.classList.remove('is-open');
+        elements.helpModal.setAttribute('aria-hidden', 'true');
+        if (state.lastFocusedBeforeModal && typeof state.lastFocusedBeforeModal.focus === 'function') {
+          state.lastFocusedBeforeModal.focus();
+        }
+      }
+
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+
+        elements.tabButtons.forEach((btn) => {
+          const isSelected = btn.dataset.tab === tabName;
+          btn.setAttribute('aria-selected', String(isSelected));
+        });
+
+        elements.tabPanels.forEach((panel) => {
+          const isTarget = panel.id === `panel-${tabName}`;
+          panel.hidden = !isTarget;
+          panel.classList.toggle('is-active', isTarget);
+        });
+      }
+
+      function escapeHtml(value) {
+        return String(value ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function getHostname(url) {
+        try {
+          return new URL(url).hostname.replace(/^www\./, '');
+        } catch {
+          return '';
+        }
+      }
+
+      function renderSourcesHtml(sources) {
+        if (!Array.isArray(sources) || sources.length === 0) {
+          return '';
+        }
+
+        return `
+          <section class="sources-section" aria-label="참고 출처 링크">
+            <h3 class="sources-heading">참고 출처 링크</h3>
+            <ul class="sources-list">
+              ${sources
+                .map((src, idx) => {
+                  const safeUrl = /^https?:\/\//i.test(src.url) ? src.url : '#';
+                  const domain = getHostname(safeUrl);
+                  return `
+                    <li>
+                      <span class="source-index">[${idx + 1}]</span>
+                      <div>
+                        <a
+                          href="${escapeHtml(safeUrl)}"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="source-link"
+                        >${escapeHtml(src.title || safeUrl)}</a>
+                        ${domain ? `<span class="source-domain">(${escapeHtml(domain)})</span>` : ''}
+                      </div>
+                    </li>
+                  `;
+                })
+                .join('')}
+            </ul>
+          </section>
+        `;
+      }
+
+      function renderLoading(container, message = '이야기를 불러오는 중입니다...', extraClearContainer) {
+        if (extraClearContainer) {
+          extraClearContainer.innerHTML = '';
+        }
+        container.innerHTML = `
+          <div class="status-box" role="status" aria-live="polite">
+            <div class="loading-hearth">
+              <div class="hearth-spinner" aria-hidden="true"></div>
+              <p class="status-title">${escapeHtml(message)}</p>
+              <p class="status-desc">
+                실시간 Google 검색 결과를 살피며 스포일러가 없는 내용만 정갈하게 골라내고 있어요.
+              </p>
+              <div class="skeleton-stack" aria-hidden="true">
+                <div class="skeleton-line is-wide"></div>
+                <div class="skeleton-line is-mid"></div>
+                <div class="skeleton-line is-short"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderErrorState(container, error, fallbackActionType) {
+        const title = '이야기를 불러오는 중 문제가 생겼습니다';
+        const desc =
+          error?.message ||
+          '알 수 없는 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.';
+
+        container.innerHTML = `
+          <div class="status-box" role="alert">
+            <p class="status-title">${escapeHtml(title)}</p>
+            <p class="status-desc">${escapeHtml(desc)}</p>
+            <div class="status-actions">
+              <button type="button" class="btn-secondary" data-restore-sample="${escapeHtml(fallbackActionType)}">
+                예시 서재 데이터 보기
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderRecommendations(works, mediaList = [], sources = [], isSample = false) {
+        if (!works || works.length === 0) {
+          elements.recResultsTitle.textContent = '조건에 맞는 작품을 찾지 못했습니다';
+          elements.recResultsMeta.textContent = '0편';
+          elements.recResultsContainer.innerHTML = `
+            <div class="status-box">
+              <p class="status-title">다른 분위기나 매체 조합으로 다시 찾아볼까요?</p>
+              <p class="status-desc">선택한 매체를 넓히거나 피하고 싶은 요소를 조금 덜어내면 더 다양한 이야기를 만날 수 있습니다.</p>
+            </div>
+          `;
+          elements.recSourcesContainer.innerHTML = renderSourcesHtml(sources);
+          return;
+        }
+
+        const mediaSummary =
+          Array.isArray(mediaList) && mediaList.length > 0 ? mediaList.join(' · ') : '전체 매체';
+
+        elements.recResultsTitle.textContent = isSample
+          ? '서재 큐레이션 예시'
+          : `${mediaSummary} 맞춤 추천`;
+        elements.recResultsMeta.textContent = isSample
+          ? `총 ${works.length}편 · 서재 큐레이션 예시`
+          : `총 ${works.length}편 · 결말/반전 제외 · Google 검색 검증`;
+
+        elements.recResultsContainer.innerHTML = works
+          .map(
+            (work) => `
+              <article class="work-card">
+                <div>
+                  <div class="meta-line">
+                    <span>${escapeHtml(work.media)}</span>
+                    ${work.genre ? `<span class="meta-sep" aria-hidden="true">·</span><span class="meta-muted">${escapeHtml(work.genre)}</span>` : ''}
+                    ${work.year ? `<span class="meta-sep" aria-hidden="true">·</span><span class="meta-muted">${escapeHtml(work.year)}</span>` : ''}
+                  </div>
+                  <h3 class="work-title">${escapeHtml(work.title)}</h3>
+                  ${work.creator ? `<p class="work-creator">${escapeHtml(work.creator)}</p>` : ''}
+
+                  <div class="card-divider"></div>
+                  <p class="match-reason-label">한 줄 매력</p>
+                  <p class="work-hook" style="margin-top: 2px;">${escapeHtml(work.hook)}</p>
+
+                  <div class="card-divider"></div>
+                  <p class="match-reason-label">추천 이유</p>
+                  <p class="match-reason-text">${escapeHtml(work.matchReason)}</p>
+
+                  <div class="card-divider"></div>
+                  <p class="match-reason-label">입덕 포인트</p>
+                  <p class="match-reason-text">${escapeHtml(work.entryPoint || work.synopsis || '')}</p>
+                </div>
+
+                <div class="card-actions">
+                  <button
+                    type="button"
+                    class="btn-primary"
+                    style="width: 100%;"
+                    data-jump-search="${escapeHtml(work.title)}"
+                    data-jump-media="${escapeHtml(work.media)}"
+                  >
+                    이 작품 자세히 보기
+                  </button>
+                </div>
+              </article>
+            `
+          )
+          .join('');
+
+        elements.recSourcesContainer.innerHTML = renderSourcesHtml(sources);
+      }
+
+      function renderWorkDossier(work, sources = []) {
+        elements.searchResultsContainer.innerHTML = `
+          <article class="dossier-card">
+            <div class="dossier-header">
+              <div>
+                <div class="meta-line" aria-label="기본 정보">
+                  <span>${escapeHtml(work.media)}</span>
+                  <span class="meta-sep" aria-hidden="true">·</span>
+                  <span class="meta-muted">${escapeHtml(work.genre)}</span>
+                  <span class="meta-sep" aria-hidden="true">·</span>
+                  <span class="meta-muted">${escapeHtml(work.year)}</span>
+                  <span class="meta-sep" aria-hidden="true">·</span>
+                  <span class="meta-muted">${escapeHtml(work.status || '정보 확인 중')}</span>
+                </div>
+                <h2 class="dossier-title">${escapeHtml(work.title)}</h2>
+                <p class="work-creator">${escapeHtml(work.creator)}</p>
+              </div>
+              <div class="spoiler-guard-notice">
+                <span aria-hidden="true">✦</span>
+                <span>${escapeHtml(work.spoilerScope)}</span>
+              </div>
+            </div>
+
+            <div class="dossier-grid">
+              <div>
+                <section class="editorial-block">
+                  <h3 class="block-heading">한 줄 첫인상</h3>
+                  <p class="editorial-prose">${escapeHtml(work.hook)}</p>
+                </section>
+
+                <section class="editorial-block">
+                  <h3 class="block-heading">핵심 줄거리 (스포일러 절대 금지)</h3>
+                  <p class="editorial-prose">${escapeHtml(work.synopsis)}</p>
+                </section>
+
+                <section class="editorial-block">
+                  <h3 class="block-heading">이 작품의 매력 포인트 3가지</h3>
+                  <ul class="points-list">
+                    ${(work.highlights || [])
+                      .map(
+                        (item) => `
+                          <li>
+                            <p class="point-title">${escapeHtml(item.title)}</p>
+                            <p class="point-desc">${escapeHtml(item.desc)}</p>
+                          </li>
+                        `
+                      )
+                      .join('')}
+                  </ul>
+                </section>
+              </div>
+
+              <aside>
+                <section class="editorial-block" style="margin-top: 0; padding-top: 0; border-top: none;">
+                  <h3 class="block-heading">기본 정보</h3>
+                  <dl class="spec-list">
+                    <div class="spec-row">
+                      <dt class="spec-term">매체</dt>
+                      <dd class="spec-val">${escapeHtml(work.media)}</dd>
+                    </div>
+                    <div class="spec-row">
+                      <dt class="spec-term">장르</dt>
+                      <dd class="spec-val">${escapeHtml(work.genre)}</dd>
+                    </div>
+                    <div class="spec-row">
+                      <dt class="spec-term">발매 · 출간 연도</dt>
+                      <dd class="spec-val">${escapeHtml(work.year)}</dd>
+                    </div>
+                    <div class="spec-row">
+                      <dt class="spec-term">작가 · 제작사</dt>
+                      <dd class="spec-val">${escapeHtml(work.creator)}</dd>
+                    </div>
+                    <div class="spec-row">
+                      <dt class="spec-term">완결 여부</dt>
+                      <dd class="spec-val">${escapeHtml(work.status || '정보 확인 중')}</dd>
+                    </div>
+                    <div class="spec-row">
+                      <dt class="spec-term">예상 분량</dt>
+                      <dd class="spec-val">${escapeHtml(work.duration || '작품에 따라 상이')}</dd>
+                    </div>
+                  </dl>
+                </section>
+
+                <section class="editorial-block">
+                  <h3 class="block-heading">이런 분께 추천해요</h3>
+                  <p class="editorial-prose">${escapeHtml(work.recommendedFor || '')}</p>
+                </section>
+              </aside>
+            </div>
+
+            <div class="dossier-footer">
+              <p class="dossier-footer-note">
+                감상 중 용어나 배경 설정이 궁금해졌나요? 줄거리 스포일러 없이 세계관 맥락만 더 살펴볼 수 있습니다.
+              </p>
+              <button
+                type="button"
+                class="btn-secondary"
+                data-jump-lore="${escapeHtml(work.title)}"
+              >
+                이 작품의 세계관 더 깊이 파기
+              </button>
+            </div>
+          </article>
+          ${renderSourcesHtml(sources)}
+        `;
+      }
+
+      function renderLoreArchive(lore, sources = []) {
+        const isSpoilerOpen = Boolean(lore.allowSpoiler);
+        const factionsHeading = isSpoilerOpen
+          ? '세력 · 인물 구도 및 핵심 진실'
+          : '세력 및 공간 구도 (초반 · 공식 기준)';
+
+        elements.loreResultsContainer.innerHTML = `
+          <article class="dossier-card">
+            <div class="dossier-header">
+              <div>
+                <div class="meta-line">
+                  <span>세계관 아카이브</span>
+                  <span class="meta-sep" aria-hidden="true">·</span>
+                  <span class="meta-muted">${escapeHtml(lore.workTitle)}</span>
+                  <span class="meta-sep" aria-hidden="true">·</span>
+                  <span class="meta-muted">${isSpoilerOpen ? '스포일러 허용' : '스포일러 차단'}</span>
+                </div>
+                <h2 class="dossier-title">${escapeHtml(lore.topic)}</h2>
+              </div>
+              <div class="spoiler-guard-notice${isSpoilerOpen ? ' is-spoiler-open' : ''}">
+                <span aria-hidden="true">${isSpoilerOpen ? '!' : '✦'}</span>
+                <span>${escapeHtml(lore.spoilerScope)}</span>
+              </div>
+            </div>
+
+            <div class="lore-layout" style="padding-top: 26px;">
+              <div>
+                <section class="editorial-block" style="margin-top: 0; padding-top: 0; border-top: none;">
+                  <h3 class="block-heading">배경 맥락</h3>
+                  <p class="editorial-prose">${escapeHtml(lore.overview)}</p>
+                </section>
+
+                <section class="editorial-block">
+                  <h3 class="block-heading">${factionsHeading}</h3>
+                  <p class="editorial-prose">${escapeHtml(lore.factionsNote)}</p>
+                </section>
+
+                <section class="editorial-block">
+                  <h3 class="block-heading">이어서 더 탐구해 보기</h3>
+                  <div class="followup-list">
+                    ${(lore.relatedTopics || [])
+                      .map(
+                        (nextTopic) => `
+                          <button
+                            type="button"
+                            class="followup-btn"
+                            data-lore-work="${escapeHtml(lore.workTitle)}"
+                            data-lore-topic="${escapeHtml(nextTopic)}"
+                          >
+                            <span>${escapeHtml(nextTopic)}</span>
+                            <span aria-hidden="true">→</span>
+                          </button>
+                        `
+                      )
+                      .join('')}
+                  </div>
+                </section>
+              </div>
+
+              <aside>
+                <section class="editorial-block" style="margin-top: 0; padding-top: 0; border-top: none;">
+                  <h3 class="block-heading">핵심 설정 · 용어 사전</h3>
+                  <div class="glossary-list">
+                    ${(lore.glossary || [])
+                      .map(
+                        (entry) => `
+                          <div class="glossary-item">
+                            <p class="glossary-term">${escapeHtml(entry.term)}</p>
+                            <p class="glossary-def">${escapeHtml(entry.def)}</p>
+                          </div>
+                        `
+                      )
+                      .join('')}
+                  </div>
+                </section>
+              </aside>
+            </div>
+          </article>
+          ${renderSourcesHtml(sources)}
+        `;
+      }
+
+      /* =========================================================================
+       * 4. 실행 핸들러 & 모달/탭 이벤트 바인딩
+       * ========================================================================= */
+      async function runRecommendationFlow() {
+        renderLoading(
+          elements.recResultsContainer,
+          '이야기를 불러오는 중입니다...',
+          elements.recSourcesContainer
+        );
+        try {
+          const { works, sources } = await fetchRecommendation({
+            mediaList: state.selectedMediaList,
+            mood: state.selectedMood,
+            tempo: state.selectedTempo,
+            avoid: elements.recAvoidInput.value,
+          });
+          renderRecommendations(works, state.selectedMediaList, sources, false);
+        } catch (error) {
+          elements.recResultsTitle.textContent = '맞춤 추천 안내';
+          elements.recResultsMeta.textContent = '연결 필요';
+          renderErrorState(elements.recResultsContainer, error, 'recommend');
+        }
+      }
+
+      async function runSearchFlow(query, media) {
+        renderLoading(elements.searchResultsContainer, '이야기를 불러오는 중입니다...');
+        try {
+          const { work, sources } = await searchWorkInfo(query, media);
+          renderWorkDossier(work, sources);
+        } catch (error) {
+          renderErrorState(elements.searchResultsContainer, error, 'search');
+        }
+      }
+
+      async function runLoreFlow(workTitle, topic, allowSpoiler = state.loreAllowSpoiler) {
+        renderLoading(elements.loreResultsContainer, '이야기를 불러오는 중입니다...');
+        try {
+          const { lore, sources } = await searchLoreDeepDive(workTitle, topic, allowSpoiler);
+          addLoreHistoryEntry(lore, sources);
+          renderLoreArchive(lore, sources);
+        } catch (error) {
+          renderErrorState(elements.loreResultsContainer, error, 'lore');
+        }
+      }
+
+      // 도움말 모달 이벤트
+      elements.openHelpBtn.addEventListener('click', () => openHelpModal(false));
+      elements.closeHelpBtn.addEventListener('click', () => closeHelpModal());
+      elements.helpNeverShowBtn.addEventListener('click', () => closeHelpModal(true));
+      elements.helpStartBtn.addEventListener('click', () => closeHelpModal());
+
+      elements.helpModal.addEventListener('click', (event) => {
+        if (event.target === elements.helpModal) {
+          closeHelpModal();
+        }
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && elements.helpModal.classList.contains('is-open')) {
+          closeHelpModal();
+        }
+      });
+
+      // 탭 전환 클릭 & 키보드 좌우 화살표 지원
+      elements.tabButtons.forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+          switchTab(btn.dataset.tab);
+        });
+
+        btn.addEventListener('keydown', (event) => {
+          if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+            event.preventDefault();
+            const dir = event.key === 'ArrowRight' ? 1 : -1;
+            const nextIndex = (idx + dir + elements.tabButtons.length) % elements.tabButtons.length;
+            const nextBtn = elements.tabButtons[nextIndex];
+            nextBtn.focus();
+            switchTab(nextBtn.dataset.tab);
+          }
+        });
+      });
+
+      // 탭 1: 1번 질문 - 매체 복수 선택 토글
+      elements.recMediaButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const media = btn.dataset.media;
+          const exists = state.selectedMediaList.includes(media);
+          if (exists) {
+            state.selectedMediaList = state.selectedMediaList.filter((m) => m !== media);
+          } else {
+            state.selectedMediaList = [...state.selectedMediaList, media];
+          }
+          btn.setAttribute('aria-pressed', String(!exists));
+        });
+      });
+
+      // 탭 1: 2번 질문 - 기분/분위기 단일 선택
+      elements.recMoodButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedMood = btn.dataset.mood;
+          elements.recMoodButtons.forEach((b) =>
+            b.setAttribute('aria-pressed', String(b === btn))
+          );
+        });
+      });
+
+      // 탭 1: 3번 질문 - 선호 템포 단일 선택
+      elements.recTempoButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedTempo = btn.dataset.tempo;
+          elements.recTempoButtons.forEach((b) =>
+            b.setAttribute('aria-pressed', String(b === btn))
+          );
+        });
+      });
+
+      // 탭 1: '나에게 맞는 이야기 찾기' 폼 제출
+      elements.recForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        await runRecommendationFlow();
+      });
+
+      // 탭 2: 카테고리 필터 단일 선택
+      elements.searchMediaButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setSearchMediaFilter(btn.dataset.searchMedia);
+        });
+      });
+
+      // 탭 2: 작품 검색 폼 제출
+      elements.searchForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        await runSearchFlow(elements.searchQueryInput.value.trim(), state.selectedSearchMedia);
+      });
+
+      // 탭 3: 스포일러 허용/차단 토글 스위치
+      elements.loreSpoilerToggle.addEventListener('click', () => {
+        setLoreSpoilerMode(!state.loreAllowSpoiler);
+      });
+
+      // 탭 3: 자주 묻는 질문 추천 버튼 클릭
+      elements.loreFaqButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          elements.loreTopicInput.value = btn.dataset.loreFaq;
+          syncLoreFaqButtons();
+          elements.loreTopicInput.focus();
+        });
+      });
+
+      elements.loreTopicInput.addEventListener('input', syncLoreFaqButtons);
+
+      // 탭 3: 최근 검색 기록 비우기
+      elements.loreHistoryClearBtn.addEventListener('click', () => {
+        state.loreHistory = [];
+        state.activeHistoryId = null;
+        saveLoreHistory([]);
+        renderLoreHistorySidebar();
+      });
+
+      // 탭 3: 세계관 탐구 폼 제출
+      elements.loreForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        await runLoreFlow(
+          elements.loreWorkInput.value.trim(),
+          elements.loreTopicInput.value.trim(),
+          state.loreAllowSpoiler
+        );
+      });
+
+      // 빠른 입력 링크, 카드 간 탭 이동, 기록 복원, 예시 데이터 복원 위임 처리
+      document.addEventListener('click', async (event) => {
+        const restoreBtn = event.target.closest('[data-restore-sample]');
+        if (restoreBtn) {
+          const targetType = restoreBtn.dataset.restoreSample;
+          if (targetType === 'recommend') {
+            renderRecommendations(SAMPLE_WORKS.slice(0, 3), state.selectedMediaList, [], true);
+          } else if (targetType === 'search') {
+            renderWorkDossier(SAMPLE_WORKS[0], []);
+          } else if (targetType === 'lore') {
+            state.activeHistoryId = null;
+            renderLoreHistorySidebar();
+            renderLoreArchive(SAMPLE_LORE['듄 (Dune)'], []);
+          }
+          return;
+        }
+
+        const historyBtn = event.target.closest('[data-history-id]');
+        if (historyBtn) {
+          const targetId = historyBtn.dataset.historyId;
+          const matchedEntry = state.loreHistory.find((entry) => entry.id === targetId);
+          if (matchedEntry) {
+            state.activeHistoryId = matchedEntry.id;
+            elements.loreWorkInput.value = matchedEntry.workTitle;
+            elements.loreTopicInput.value = matchedEntry.topic;
+            setLoreSpoilerMode(matchedEntry.allowSpoiler);
+            syncLoreFaqButtons();
+            renderLoreArchive(matchedEntry.lore, matchedEntry.sources || []);
+            renderLoreHistorySidebar();
+          }
+          return;
+        }
+
+        const fillBtn = event.target.closest('[data-fill-target]');
+        if (fillBtn) {
+          const targetInput = document.getElementById(fillBtn.dataset.fillTarget);
+          if (targetInput) {
+            targetInput.value = fillBtn.dataset.fillValue;
+            targetInput.focus();
+          }
+          return;
+        }
+
+        const sampleSearchBtn = event.target.closest('[data-search-sample]');
+        if (sampleSearchBtn) {
+          const sampleTitle = sampleSearchBtn.dataset.searchSample;
+          elements.searchQueryInput.value = sampleTitle;
+          setSearchMediaFilter('전체');
+          await runSearchFlow(sampleTitle, '전체');
+          return;
+        }
+
+        const jumpSearchBtn = event.target.closest('[data-jump-search]');
+        if (jumpSearchBtn) {
+          const title = jumpSearchBtn.dataset.jumpSearch;
+          const rawMedia = jumpSearchBtn.dataset.jumpMedia || '전체';
+          const allowedMedia = ['소설', '게임', '드라마', '영화', '만화'];
+          const media = allowedMedia.includes(rawMedia) ? rawMedia : '전체';
+          elements.searchQueryInput.value = title;
+          setSearchMediaFilter(media);
+          switchTab('search');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          await runSearchFlow(title, media);
+          return;
+        }
+
+        const jumpLoreBtn = event.target.closest('[data-jump-lore]');
+        if (jumpLoreBtn) {
+          const workTitle = jumpLoreBtn.dataset.jumpLore;
+          elements.loreWorkInput.value = workTitle;
+          elements.loreTopicInput.value = '핵심 용어 정리';
+          setLoreSpoilerMode(false);
+          syncLoreFaqButtons();
+          switchTab('lore');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          await runLoreFlow(workTitle, '핵심 용어 정리', false);
+          return;
+        }
+
+        const loreSampleBtn = event.target.closest('[data-lore-work]');
+        if (loreSampleBtn) {
+          const workTitle = loreSampleBtn.dataset.loreWork;
+          const topic = loreSampleBtn.dataset.loreTopic;
+          elements.loreWorkInput.value = workTitle;
+          elements.loreTopicInput.value = topic;
+          syncLoreFaqButtons();
+          await runLoreFlow(workTitle, topic, state.loreAllowSpoiler);
+        }
+      });
+
+      // 초기 3개 탭 예시 콘텐츠, 최근 기록 & 도움말 상태 초기화
+      (function initStoryHut() {
+        setLoreSpoilerMode(false);
+        syncLoreFaqButtons();
+        renderRecommendations(SAMPLE_WORKS.slice(0, 3), state.selectedMediaList, [], true);
+        renderWorkDossier(SAMPLE_WORKS[0], []);
+        renderLoreHistorySidebar();
+        if (state.loreHistory.length > 0) {
+          const latest = state.loreHistory[0];
+          state.activeHistoryId = latest.id;
+          elements.loreWorkInput.value = latest.workTitle;
+          elements.loreTopicInput.value = latest.topic;
+          setLoreSpoilerMode(latest.allowSpoiler);
+          syncLoreFaqButtons();
+          renderLoreArchive(latest.lore, latest.sources || []);
+          renderLoreHistorySidebar();
+        } else {
+          renderLoreArchive(SAMPLE_LORE['듄 (Dune)'], []);
+        }
+
+        // 첫 방문 사용자에게만 사용법 안내 모달 1회 자동 오픈
+        if (!getHasSeenHelp()) {
+          openHelpModal(true);
+        }
+      })();
+    </script>
+  </body>
+</html>
